@@ -1,0 +1,372 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Sergey Gunyashov",
+    "label": "Java Tech Lead / Performance Architect / Distributed Systems Lead",
+    "image": "https://barhan44.github.io/assets/avatar.jpg",
+    "email": "gunyashov44@gmail.com",
+    "phone": "",
+    "url": "https://barhan44.github.io/",
+    "summary": "Java Tech Lead / Performance Architect / Distributed Systems Lead with 12+ years of commercial development and a focus on Highload, Low-Latency and System Design. Current flagship: a low-latency matching engine on Java 21 (ZGC) / Netty with binary TCP, an off-heap FFM ring and an mmap journal — p99 399 µs, RPO ≤ 2 ms. Alongside it, a money contour built on an append-only double-entry ledger with idempotency, Saga and transactional outbox, validated by property-based, mutation and chaos testing. Scale and leadership are proven by a search platform with 300M+ records and 1,200 RPS at 99.95% SLA: designed the core from scratch, cut search p95 from 850 to 340 ms, ran a zero-downtime migration from Java 11 to Java 17/21 and Spring Boot 3, led a cross-functional team of 7, then took charge of a 3-developer strike team on the new low-latency core while keeping architectural oversight of the search platform. Engineering maturity: ADRs and System Design reviews, SLOs and burn-rate, chaos/soak campaigns, mutation and property-based testing, contract gates and zero-downtime migrations; stack includes Kafka, ClickHouse, PostgreSQL, Redis, Elasticsearch, Kubernetes and OpenTelemetry. Open to Java Tech Lead / Team Lead / Performance Architect roles; remote / hybrid, full-time, part-time or project-based.",
+    "location": {
+      "address": "",
+      "postalCode": "",
+      "city": "Moscow",
+      "countryCode": "RU",
+      "region": ""
+    },
+    "profiles": [
+      {
+        "network": "LinkedIn",
+        "username": "sergey-gunyashov-94a18418b",
+        "url": "https://www.linkedin.com/in/sergey-gunyashov-94a18418b"
+      },
+      {
+        "network": "GitHub",
+        "username": "barhan44",
+        "url": "https://github.com/barhan44"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "Neoflex",
+      "position": "Java Tech Lead",
+      "url": "",
+      "startDate": "2021-04",
+      "endDate": "",
+      "summary": "System integration and high-load software development for large enterprise customers. Ran two critical systems sequentially: started by designing and launching the search platform (team of 7, 99.95% SLA, L3), and after it reached stable production and moved to support, took the lead on a new flagship low-latency core (a 3-developer strike team) while retaining architectural oversight of the first platform.",
+      "highlights": [
+        "Transport platform (2024 — present; current flagship): designed and personally implemented the matching engine on Java 21 (ZGC) / Netty with a binary TCP protocol, 4 FNV-1a shards and an off-heap FFM ring — p99 399 µs; fault tolerance (RPO ≤ 2 ms) via an mmap journal with CRC32C, group fsync and snapshot + replay.",
+        "Transport platform: built an append-only double-entry ledger, SERIALIZABLE reservations and trip-execution orchestration via Saga + transactional outbox with fencing on PostgreSQL advisory locks — zero unbalanced entries in E2E and chaos tests.",
+        "Transport platform: moved inter-service communication to Kafka 3.9 KRaft with Schema Registry (BACKWARD) and outbox/inbox patterns, eliminating event loss and duplication under broker failures.",
+        "Transport platform: built streaming GPS telemetry ingestion (gRPC/HTTP → Kafka → ClickHouse, ~5k readings/s, data freshness < 1 s) and introduced hybrid search on Elasticsearch 8.17 (BM25 + kNN + RRF, ONNX MiniLM), raising recall@10 from 0.909 to 0.955 with zero-downtime reindexing.",
+        "Transport platform: eliminated network spikes (TCP_NODELAY), shard skew and off-heap memory leaks during snapshots, confirming stability with a series of chaos campaigns (recovery ≤ 5 min) and a 24-hour soak test without OOM.",
+        "Transport platform: built end-to-end tracing and SLO alerting (OpenTelemetry, Prometheus, Grafana, Tempo, Loki), an authorization contour on Keycloak OIDC + RBAC + Redis rate limiting, and an operator web console on React 19 / TypeScript.",
+        "Transport platform: led a team of 3 developers — decomposition by contracts, code review, architecture reviews (ADRs) and personal development of the critical core.",
+        "Transport platform: built CI/CD quality gates in GitLab CI (ArchUnit architecture tests, mutation/property-based testing, contract compatibility checks and operational runbooks), reducing regression risk on releases.",
+        "Search platform (2021 — present; first chronologically, in L3 support): designed the platform architecture from scratch for horizontal scaling, increasing throughput 2.5×.",
+        "Search platform: profiled and reworked complex SQL queries and PostgreSQL indexes, cutting p95 latency by 60% (from 850 to 340 ms).",
+        "Search platform: moved critical synchronous chains to Apache Kafka (with idempotency, retry and DLQ) and introduced a distributed Redis cache, cutting primary database load by 40% at peak traffic.",
+        "Search platform: led a phased migration of 10+ microservices from Java 11 to Java 17/21 and from Spring Boot 2 to Spring Boot 3 with no downtime, reducing Kubernetes pod memory consumption by 20% on average.",
+        "Search platform: built SLI-based monitoring and alerting (Prometheus, Grafana, centralized logs) and, as the last escalation line (L3), cut MTTR in half.",
+        "Search platform: built the team of 7 from scratch (50+ interviews), introduced onboarding and mentoring, reducing time to planned productivity for new hires to 3 weeks.",
+        "Search platform: introduced regular System Design reviews, mandatory code review and static analysis (SonarQube), reducing defect density in releases."
+      ]
+    },
+    {
+      "name": "Emergn (ex. Return on Intelligence)",
+      "position": "Senior Full-stack / Java Developer",
+      "url": "",
+      "startDate": "2019-03",
+      "endDate": "2021-04",
+      "summary": "Two projects: a mobile health app with an AI assistant and an insurance product quoting platform for US small-business associations.",
+      "highlights": [
+        "Designed and implemented the health app backend architecture on Java 8/11 and Spring Boot, taking the product to successful App Store and Google Play releases.",
+        "Integrated external services (Buoy Health AI symptom triage, Google Maps and Google Search API), applying Circuit Breaker and retry patterns to shield user flows from third-party gateway failures.",
+        "Optimised the insurance quoting and analytical reporting module (Spring Boot, Oracle DB): fixed critical business-logic defects and cut complex report generation time by 70% (from minutes to seconds).",
+        "Developed native Android client functionality (biometrics, push notifications, offline mode and data sync), reducing sync errors by 35%."
+      ]
+    },
+    {
+      "name": "Luxoft",
+      "position": "Senior Java Developer",
+      "url": "",
+      "startDate": "2017-09",
+      "endDate": "2019-02",
+      "summary": "High-load warehouse management system (WMS) for a large federal retailer: backend, SAP ERP integration and production support.",
+      "highlights": [
+        "Developed core WMS backend functionality on Java 8 and Spring for real-time warehouse operations with peak load up to 500k operations per day.",
+        "Implemented and maintained bidirectional REST/SOAP integration between the WMS and SAP ERP, automating order and stock exchange and cutting manual operations by 30%.",
+        "Owned production stability during peak periods: diagnosed Oracle DB bottlenecks, optimised queries and resolved critical incidents promptly."
+      ]
+    },
+    {
+      "name": "Early experience",
+      "position": "Java Developer",
+      "url": "",
+      "startDate": "2014-06",
+      "endDate": "2017-08",
+      "summary": "Commercial development of enterprise web applications and services on Java / Spring / SQL across the full SDLC.",
+      "highlights": [
+        "Designed relational database schemas, developed REST APIs, maintained test coverage and supported releases."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Lobachevsky State University of Nizhny Novgorod",
+      "url": "",
+      "area": "Computational Mathematics and Cybernetics",
+      "studyType": "Second degree, IT-focused",
+      "startDate": "",
+      "endDate": "2017",
+      "score": "",
+      "courses": []
+    },
+    {
+      "institution": "RANEPA under the President of the Russian Federation",
+      "url": "",
+      "area": "Public Administration",
+      "studyType": "First degree",
+      "startDate": "",
+      "endDate": "2015",
+      "score": "",
+      "courses": []
+    }
+  ],
+  "skills": [
+    {
+      "name": "Java",
+      "level": "Expert",
+      "keywords": [
+        "Java 21 (ZGC, FFM)",
+        "Java 17",
+        "Java 11",
+        "Spring Boot 3",
+        "Spring Batch",
+        "Spring Security",
+        "Netty",
+        "gRPC / Protobuf",
+        "Hibernate / JPA"
+      ]
+    },
+    {
+      "name": "Distributed Systems & Architecture",
+      "level": "Expert",
+      "keywords": [
+        "System Design",
+        "Highload",
+        "Low-Latency",
+        "DDD",
+        "Microservices",
+        "Event-driven architecture",
+        "CQRS",
+        "Saga / Outbox",
+        "Idempotency"
+      ]
+    },
+    {
+      "name": "AI and LLM",
+      "level": "Advanced",
+      "keywords": [
+        "LLM integrations",
+        "Buoy Health AI assistant",
+        "AI symptom triage",
+        "External API integrations",
+        "Circuit Breaker / Retry"
+      ]
+    },
+    {
+      "name": "Data and Streaming",
+      "level": "Advanced",
+      "keywords": [
+        "PostgreSQL",
+        "PostGIS",
+        "Oracle DB",
+        "MongoDB",
+        "Redis",
+        "Kafka KRaft",
+        "Schema Registry (BACKWARD compatibility)",
+        "ClickHouse",
+        "Elasticsearch"
+      ]
+    },
+    {
+      "name": "Infrastructure and Cloud",
+      "level": "Advanced",
+      "keywords": [
+        "Docker",
+        "Kubernetes",
+        "Helm",
+        "Argo CD",
+        "Terraform",
+        "Yandex Cloud",
+        "Microsoft Azure",
+        "AWS",
+        "Jenkins",
+        "GitHub Actions",
+        "GitLab CI",
+        "Keycloak"
+      ]
+    },
+    {
+      "name": "Observability and Reliability",
+      "level": "Advanced",
+      "keywords": [
+        "OpenTelemetry",
+        "Prometheus",
+        "Grafana",
+        "Tempo",
+        "Loki",
+        "SLO",
+        "Chaos engineering",
+        "Performance tuning",
+        "Mutation / property-based testing",
+        "Contract testing",
+        "ADR",
+        "Code review"
+      ]
+    },
+    {
+      "name": "Leadership",
+      "level": "Expert",
+      "keywords": [
+        "Architecture ownership",
+        "System Design reviews",
+        "Hiring and interviews",
+        "Mentoring",
+        "Roadmaps",
+        "Production incidents",
+        "Stakeholder communication",
+        "Cross-team collaboration"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Transport capacity management platform",
+      "description": "A distributed system for reserving and trading capacity slots (trips, loading windows, routes): 9 services, 12 Maven modules, 16 Kafka topics, Kubernetes. Key requirements are money-contour integrity, event reliability and minimal latency.",
+      "highlights": [
+        "Designed and personally implemented the matching engine on Java 21 (ZGC) / Netty with a binary TCP protocol, 4 FNV-1a shards and an off-heap FFM ring — p99 399 µs; fault tolerance (RPO ≤ 2 ms) via an mmap journal with CRC32C, group fsync and snapshot + replay.",
+        "Built an append-only double-entry ledger, SERIALIZABLE reservations and trip-execution orchestration via Saga + transactional outbox with fencing on PostgreSQL advisory locks — zero unbalanced entries in E2E and chaos tests.",
+        "Moved inter-service communication to Kafka 3.9 KRaft with Schema Registry (BACKWARD) and outbox/inbox patterns, eliminating event loss and duplication under broker failures.",
+        "Built streaming GPS telemetry ingestion (gRPC/HTTP → Kafka → ClickHouse, ~5k readings/s, data freshness < 1 s) and introduced hybrid search on Elasticsearch 8.17 (BM25 + kNN + RRF, ONNX MiniLM), raising recall@10 from 0.909 to 0.955 with zero-downtime reindexing.",
+        "Eliminated network spikes (TCP_NODELAY), shard skew and off-heap memory leaks during snapshots, confirming stability with a series of chaos campaigns (recovery ≤ 5 min) and a 24-hour soak test without OOM.",
+        "Built end-to-end tracing and SLO alerting (OpenTelemetry, Prometheus, Grafana, Tempo, Loki), an authorization contour on Keycloak OIDC + RBAC + Redis rate limiting, and an operator web console on React 19 / TypeScript.",
+        "Led a team of 3 developers: decomposition by contracts, code review, architecture reviews (ADRs) and personal development of the critical core.",
+        "Built CI/CD quality gates in GitLab CI (ArchUnit architecture tests, mutation/property-based testing, contract compatibility checks and operational runbooks), reducing regression risk on releases."
+      ],
+      "keywords": [
+        "Java 21 (ZGC, FFM)",
+        "Spring Boot 3.5",
+        "Netty",
+        "REST / OpenAPI",
+        "gRPC / Protobuf",
+        "WebSocket / SSE",
+        "Raw TCP",
+        "Kafka 3.9 KRaft",
+        "Schema Registry",
+        "PostgreSQL 16 / PostGIS",
+        "Redis 7.2",
+        "ClickHouse 24.8",
+        "Elasticsearch 8.17",
+        "Keycloak 26",
+        "Kubernetes",
+        "Helm",
+        "GitLab CI",
+        "Maven",
+        "Docker",
+        "OpenTelemetry",
+        "Prometheus",
+        "Grafana",
+        "Tempo",
+        "Loki",
+        "React 19",
+        "TypeScript"
+      ],
+      "startDate": "2024",
+      "endDate": "",
+      "url": "",
+      "roles": [
+        "Tech Lead / Senior Lead Java Backend Engineer"
+      ],
+      "entity": "Neoflex",
+      "type": "project"
+    },
+    {
+      "name": "Search platform for a top-3 bank",
+      "description": "A distributed platform of 10+ microservices with database clusters holding 300M+ records, peak load up to 1,200 RPS and 99.95% SLA. Designed from scratch, taken to production and handed over to L3 support.",
+      "highlights": [
+        "Designed the platform architecture from scratch for horizontal scaling, increasing throughput 2.5×.",
+        "Profiled and reworked complex SQL queries and PostgreSQL indexes, cutting p95 latency by 60% (from 850 to 340 ms).",
+        "Moved critical synchronous chains to Apache Kafka (with idempotency, retry and DLQ) and introduced a distributed Redis cache, cutting primary database load by 40% at peak traffic.",
+        "Led a phased migration of 10+ microservices from Java 11 to Java 17/21 and from Spring Boot 2 to Spring Boot 3 with no downtime, reducing Kubernetes pod memory consumption by 20% on average.",
+        "Built SLI-based monitoring and alerting (Prometheus, Grafana, centralized logs) and, as the last escalation line (L3), cut MTTR in half.",
+        "Built the team of 7 from scratch (50+ interviews), introduced onboarding and mentoring, reducing time to planned productivity for new hires to 3 weeks.",
+        "Introduced regular System Design reviews, mandatory code review and static analysis (SonarQube), reducing defect density in releases."
+      ],
+      "keywords": [
+        "Java 17/21",
+        "Spring Boot 3",
+        "Spring Framework",
+        "Spring Batch",
+        "PostgreSQL",
+        "Apache Kafka",
+        "Redis",
+        "Kubernetes",
+        "Docker",
+        "GitLab CI",
+        "Jenkins",
+        "Prometheus",
+        "Grafana",
+        "Private Cloud"
+      ],
+      "startDate": "2021-04",
+      "endDate": "",
+      "url": "",
+      "roles": [
+        "Java Tech Lead"
+      ],
+      "entity": "Neoflex",
+      "type": "project"
+    },
+    {
+      "name": "Employee health app with an AI assistant",
+      "description": "Mobile app with benefits, health services and the Buoy Health AI assistant — from backend architecture to Android native features.",
+      "highlights": [
+        "Designed and implemented the backend architecture on Java 8/11 and Spring Boot; successful App Store and Google Play releases.",
+        "Integrated Buoy Health (AI symptom triage), Google Maps and Google Search API with Circuit Breaker and retry patterns.",
+        "Implemented Android native features: biometrics, push notifications, offline mode and data sync — sync errors reduced by 35%."
+      ],
+      "keywords": [
+        "Java 8/11",
+        "Spring Boot",
+        "Oracle DB",
+        "MongoDB",
+        "Microsoft Azure",
+        "Android SDK",
+        "Angular",
+        "Bitbucket",
+        "AI integration"
+      ],
+      "startDate": "2019-03",
+      "endDate": "2021-04",
+      "url": "",
+      "roles": [
+        "Senior Full-stack / Java Developer"
+      ],
+      "entity": "Emergn",
+      "type": "project"
+    },
+    {
+      "name": "Insurance quoting platform for associations",
+      "description": "Medical insurance quoting platform for US small-business associations: backend, rating logic and analytical reporting.",
+      "highlights": [
+        "Built the backend with Spring / Spring Boot and Oracle DB.",
+        "Optimised the quoting and analytical reporting module: fixed critical business-logic defects and cut complex report generation time by 70% (from minutes to seconds).",
+        "Worked with an Angular frontend."
+      ],
+      "keywords": [
+        "Java 8/11",
+        "Spring",
+        "Spring Boot",
+        "Oracle DB",
+        "Angular"
+      ],
+      "startDate": "2019-03",
+      "endDate": "2021-04",
+      "url": "",
+      "roles": [
+        "Senior Full-stack / Java Developer"
+      ],
+      "entity": "Emergn",
+      "type": "project"
+    }
+  ],
+  "meta": {
+    "canonical": "https://barhan44.github.io/assets/cv.json",
+    "version": "v1.0.0",
+    "lastModified": "2026-12-19T00:00:00Z"
+  }
+}

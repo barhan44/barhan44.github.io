@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sergey Gunyashov — Java Tech Lead / Performance Architect / Distributed Systems Lead</title>
+<style>
+  @font-face { font-family: Inter; src: url("../assets/fonts/inter-latin.woff2") format("woff2"); font-weight: 100 900; }
+  @font-face { font-family: "JetBrains Mono"; src: url("../assets/fonts/jetbrains-mono-latin.woff2") format("woff2"); font-weight: 100 800; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  @page { size: A4; margin: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    width: 210mm;
+    background: #fff;
+    color: #172033;
+    font-family: Inter, sans-serif;
+    font-size: 9.2pt;
+    line-height: 1.4;
+  }
+  .page { padding: 10mm 15mm 11mm; }
+  .topbar { height: 4px; background: linear-gradient(90deg, #2563eb, #60a5fa); border-radius: 2px; margin-bottom: 8mm; }
+  .header { display: flex; justify-content: space-between; gap: 10mm; align-items: flex-start; }
+  h1 { font-size: 26pt; line-height: 1; letter-spacing: -.045em; font-weight: 700; }
+  .role { margin-top: 2.6mm; color: #2563eb; font-family: "JetBrains Mono", monospace; font-size: 8.1pt; letter-spacing: .06em; text-transform: uppercase; }
+  .contacts { text-align: right; color: #5b6779; font-size: 8.4pt; line-height: 1.65; white-space: nowrap; }
+  .contacts a { color: #2563eb; text-decoration: none; }
+  .section { margin-top: 4.4mm; }
+  .section-title {
+    display: flex; align-items: center; gap: 3mm;
+    color: #2563eb; font-family: "JetBrains Mono", monospace;
+    font-size: 7.8pt; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+    padding-bottom: 1.2mm; border-bottom: 1px solid #dbe3ef;
+  }
+  .section-title::before { content: ""; width: 2.5mm; height: 2.5mm; border-radius: 50%; background: #2563eb; }
+  .profile { margin-top: 2.4mm; color: #334155; font-size: 9.1pt; line-height: 1.42; max-width: 172mm; }
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.2mm; margin-top: 2.8mm; }
+  .metric { padding: 2.4mm 3mm; background: #f3f7fe; border-left: 2px solid #2563eb; border-radius: 0 2mm 2mm 0; }
+  .metric b { display: block; color: #1d4ed8; font-family: "JetBrains Mono", monospace; font-size: 13.5pt; font-weight: 600; letter-spacing: -.05em; line-height: 1; }
+  .metric span { display: block; margin-top: 1mm; color: #64748b; font-size: 7.4pt; line-height: 1.3; }
+  .job { margin-top: 2.8mm; break-inside: avoid; }
+  .job--long { break-inside: auto; }
+  .job-head { display: flex; justify-content: space-between; gap: 8mm; align-items: baseline; }
+  .job-role { font-size: 10.6pt; font-weight: 650; letter-spacing: -.015em; }
+  .job-period { color: #2563eb; font-family: "JetBrains Mono", monospace; font-size: 8pt; white-space: nowrap; }
+  .job-company { color: #475569; font-size: 8.5pt; margin-top: .5mm; }
+  .job-summary { margin-top: 1.2mm; color: #334155; font-size: 8.7pt; line-height: 1.34; }
+  .job-project { margin-top: 2mm; }
+  .job-project + .job-project { margin-top: 2.2mm; padding-top: 2mm; border-top: 1px solid #e8eef7; }
+  .job-project-head, .job-project-role, .job-project > .job-summary { break-after: avoid; }
+  .job-project ul > li { break-inside: avoid; }
+  .job-project-head { display: flex; justify-content: space-between; gap: 8mm; align-items: baseline; }
+  .job-project-name { font-weight: 650; font-size: 9.5pt; letter-spacing: -.015em; }
+  .job-project-period { color: #2563eb; font-family: "JetBrains Mono", monospace; font-size: 7.5pt; white-space: nowrap; }
+  .job-project-role { color: #475569; font-size: 8pt; margin-top: .3mm; }
+  ul { margin: 1.1mm 0 0 4mm; }
+  li { margin-top: .45mm; color: #334155; font-size: 8.35pt; line-height: 1.33; }
+  li::marker { color: #2563eb; }
+  .stack { margin-top: 1.2mm; color: #64748b; font-family: "JetBrains Mono", monospace; font-size: 6.9pt; line-height: 1.36; }
+  .stack b { color: #2563eb; font-weight: 600; }
+  .early-note { margin-top: 1.8mm; color: #64748b; font-family: "JetBrains Mono", monospace; font-size: 7.2pt; letter-spacing: .02em; }
+  .projects { display: grid; gap: 1.2mm; margin-top: 2mm; }
+  .project { display: grid; grid-template-columns: 56mm 1fr; gap: 4mm; padding-bottom: 1.2mm; border-bottom: 1px solid #e8eef7; }
+  .project:last-child { border-bottom: 0; padding-bottom: 0; }
+  .project-name { font-weight: 650; font-size: 8.9pt; }
+  .project-name span { display: block; margin-top: .4mm; color: #2563eb; font-family: "JetBrains Mono", monospace; font-size: 7pt; }
+  .project p { color: #475569; font-size: 8.35pt; line-height: 1.32; }
+  .skills { display: grid; gap: .9mm; margin-top: 2mm; }
+  .skill-row { display: grid; grid-template-columns: 31mm 1fr; gap: 4mm; }
+  .skill-row dt { color: #64748b; font-family: "JetBrains Mono", monospace; font-size: 6.9pt; text-transform: uppercase; letter-spacing: .05em; }
+  .skill-row dd { color: #334155; font-size: 8.2pt; line-height: 1.32; }
+  .education { display: grid; gap: 1.4mm; margin-top: 2mm; }
+  .edu { display: grid; grid-template-columns: 1fr auto; gap: 4mm; align-items: baseline; }
+  .edu-name { font-weight: 600; font-size: 9pt; }
+  .edu-major { color: #475569; font-size: 8.4pt; margin-top: .3mm; }
+  .footer { margin-top: 4mm; padding-top: 2mm; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; color: #94a3b8; font-family: "JetBrains Mono", monospace; font-size: 7pt; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar"></div>
+
+  <header class="header">
+    <div>
+      <h1>Sergey Gunyashov</h1>
+      <p class="role">Java Tech Lead / Performance Architect / Distributed Systems Lead</p>
+    </div>
+    <div class="contacts">
+      Moscow, Russia · Remote / Hybrid<br>
+      <a href="mailto:gunyashov44@gmail.com">gunyashov44@gmail.com</a><br>
+      <a href="https://www.linkedin.com/in/sergey-gunyashov-94a18418b">linkedin.com/in/sergey-gunyashov-94a18418b</a><br>
+      <a href="https://github.com/barhan44">github.com/barhan44</a>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-title">Profile</div>
+    <p class="profile">Java Tech Lead / Performance Architect / Distributed Systems Lead with 12+ years of commercial development; Highload, Low-Latency and System Design. Flagship: a low-latency matching engine on Java 21 (ZGC) / Netty with binary TCP, an off-heap FFM ring and an mmap journal — p99 399 µs, RPO ≤ 2 ms; alongside it, a money contour on an append-only double-entry ledger with idempotency, Saga and transactional outbox, validated by property-based, mutation and chaos testing. Scale and leadership: a search platform with 300M+ records and 1,200 RPS at 99.95% SLA — designed the core from scratch, cut p95 from 850 to 340 ms, ran a zero-downtime migration to Java 17/21 and Spring Boot 3; led a cross-functional team of 7, then a 3-developer strike team on the new low-latency core.</p>
+    <div class="metrics">
+      <div class="metric"><b>12+</b><span>years in backend</span></div>
+      <div class="metric"><b>300M+</b><span>records in search</span></div>
+      <div class="metric"><b>1,200 RPS</b><span>99.95% SLA</span></div>
+      <div class="metric"><b>399 µs</b><span>p99 · RPO ≤ 2 ms</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">Experience</div>
+
+    <article class="job job--long">
+      <div class="job-head"><span class="job-role">Java Tech Lead</span><span class="job-period">Apr 2021 — Present</span></div>
+      <p class="job-company">Neoflex · high-load systems for large enterprise customers</p>
+      <p class="job-summary">Ran two critical systems sequentially: started by designing and launching the search platform (team of 7, 99.95% SLA, L3), and after it reached stable production and moved to support, took the lead on a new flagship low-latency core (a 3-developer strike team) while retaining architectural oversight of the first platform.</p>
+
+      <div class="job-project">
+        <div class="job-project-head"><span class="job-project-name">Transport capacity management platform</span><span class="job-project-period">2024 — Present · flagship</span></div>
+        <p class="job-project-role">Tech Lead / Senior Lead Java Backend Engineer · team of 3 developers · core built personally</p>
+        <p class="job-summary">Reserving and trading capacity slots (trips, loading windows, routes): 9 services, 12 Maven modules, 16 Kafka topics, Kubernetes.</p>
+        <ul>
+          <li>Designed and personally implemented the matching engine on Java 21 (ZGC) / Netty: binary TCP protocol, 4 FNV-1a shards, off-heap FFM ring — p99 399 µs; mmap journal with CRC32C, group fsync, snapshot + replay (RPO ≤ 2 ms).</li>
+          <li>Built the money contour: append-only double-entry ledger, SERIALIZABLE reservations, trip-execution Saga + transactional outbox with fencing on PostgreSQL advisory locks — zero unbalanced entries in E2E and chaos tests.</li>
+          <li>Moved inter-service communication to Kafka 3.9 KRaft with Schema Registry (BACKWARD) and outbox/inbox patterns, eliminating event loss and duplication under broker failures.</li>
+          <li>Built streaming GPS telemetry ingestion (gRPC/HTTP → Kafka → ClickHouse, ~5k readings/s, freshness &lt; 1 s) and hybrid search on Elasticsearch 8.17 (BM25 + kNN + RRF, ONNX MiniLM) — recall@10 from 0.909 to 0.955 with zero-downtime reindexing.</li>
+          <li>Eliminated network spikes (TCP_NODELAY), shard skew and off-heap memory leaks during snapshots; 10/10 chaos campaigns (recovery ≤ 5 min) and a 24-hour soak test without OOM. Observability: OpenTelemetry, Prometheus, Grafana, Tempo, Loki, SLO burn-rate, 11 alerts, 14 runbooks; security: Keycloak OIDC + RBAC + Redis rate limiting; operator web console on React 19 + TypeScript.</li>
+          <li>Led a team of 3 developers: decomposition by contracts, code review, architecture reviews (ADRs), personal development of the critical core; CI/CD quality gates in GitLab CI — ArchUnit, mutation/property-based testing, contract compatibility checks and runbooks.</li>
+        </ul>
+        <p class="stack"><b>Stack:</b> Java 21 (ZGC, FFM) · Spring Boot 3.5 · Netty · Raw TCP · gRPC / Protobuf · Kafka 3.9 KRaft · Schema Registry · PostgreSQL 16 / PostGIS · Redis 7.2 · ClickHouse 24.8 · Elasticsearch 8.17 · Keycloak 26 · Kubernetes · Helm · GitLab CI · OpenTelemetry · Prometheus · Grafana · React 19 · TypeScript</p>
+      </div>
+
+      <div class="job-project">
+        <div class="job-project-head"><span class="job-project-name">Search platform for a top-3 bank</span><span class="job-project-period">Apr 2021 — Present · L3 support</span></div>
+        <p class="job-summary">A distributed platform of 10+ microservices with database clusters holding 300M+ records, up to 1,200 RPS, 99.95% SLA; designed from scratch, delivered to production and handed over to L3 support. Role: Tech Lead of a team of 7 (3 backend, 2 QA, 2 analysts).</p>
+        <ul>
+          <li>Designed the platform architecture from scratch for horizontal scaling — throughput 2.5×.</li>
+          <li>Profiled and reworked SQL queries and PostgreSQL indexes — p95 latency 850 → 340 ms (−60%); moved critical synchronous chains to Apache Kafka (idempotency, retry, DLQ) and introduced a Redis cache — DB load −40%.</li>
+          <li>Led a phased migration of 10+ microservices from Java 11 to Java 17/21 and Spring Boot 2 → 3 with no downtime — Kubernetes pod memory −20%; built SLI monitoring (Prometheus, Grafana, logs) and, as the last escalation line (L3), cut MTTR in half.</li>
+          <li>Built the team of 7 from scratch (50+ interviews), introduced onboarding and mentoring (3 weeks to planned productivity); introduced System Design reviews, mandatory code review and SonarQube.</li>
+        </ul>
+        <p class="stack"><b>Stack:</b> Java 17/21 · Spring Boot 3 · Spring Framework · Spring Batch · PostgreSQL · Apache Kafka · Redis · Kubernetes · Docker · GitLab CI / Jenkins · Prometheus · Grafana · private cloud</p>
+      </div>
+    </article>
+
+    <article class="job">
+      <div class="job-head"><span class="job-role">Senior Full-stack / Java Developer</span><span class="job-period">Mar 2019 — Apr 2021</span></div>
+      <p class="job-company">Emergn (ex. Return on Intelligence) · international consulting · insurance</p>
+      <p class="job-summary">Mobile health app with an AI assistant and an insurance product quoting platform for US small-business associations.</p>
+      <ul>
+        <li>Designed and implemented the health app backend architecture on Java 8/11 and Spring Boot — successful App Store and Google Play releases; integrated Buoy Health (AI symptom triage), Google Maps and Google Search API with Circuit Breaker and retry; built native Android features (biometrics, push, offline mode, sync) — sync errors −35%.</li>
+        <li>Optimised the insurance quoting and analytical reporting module (Spring Boot, Oracle DB): fixed critical business-logic defects and cut complex report generation time by 70% (from minutes to seconds).</li>
+      </ul>
+      <p class="stack"><b>Stack:</b> Java 8/11 · Spring Boot · Oracle DB · MongoDB · Microsoft Azure · Android SDK · Angular · Bitbucket</p>
+    </article>
+
+    <article class="job">
+      <div class="job-head"><span class="job-role">Senior Java Developer</span><span class="job-period">Sep 2017 — Feb 2019</span></div>
+      <p class="job-company">Luxoft · retail · WMS</p>
+      <p class="job-summary">High-load warehouse management system (WMS) for a large federal retailer.</p>
+      <ul>
+        <li>Developed core WMS backend on Java 8 and Spring for real-time warehouse operations (up to 500k operations/day); implemented bidirectional REST/SOAP integration with SAP ERP — manual operations −30%.</li>
+        <li>Owned production stability during peak periods: diagnosed Oracle DB bottlenecks, optimised queries and resolved critical incidents.</li>
+      </ul>
+      <p class="stack"><b>Stack:</b> Java 8 · Spring · Oracle DB · SAP ERP · REST/SOAP · JavaFX · Jenkins</p>
+    </article>
+
+    <p class="early-note">2014 — 2017: early experience — Java Developer, enterprise web applications and services on Java / Spring / SQL</p>
+  </section>
+
+  <section class="section">
+    <div class="section-title">Selected projects</div>
+    <div class="projects">
+      <div class="project"><div class="project-name">Transport capacity platform<span>Transport · Low-latency · Event-driven</span></div><p>9 services, Kafka 3.9 KRaft, Schema Registry, PostgreSQL/PostGIS, ClickHouse, Kubernetes, Helm; matching engine on Java 21 (ZGC, FFM) / Netty — p99 399 µs, RPO ≤ 2 ms.</p></div>
+      <div class="project"><div class="project-name">Top-3 bank search platform<span>High-load · Search</span></div><p>10+ microservices, 300M+ records, up to 1,200 RPS, 99.95% SLA; p95 reduced from 850 to 340 ms, zero-downtime Java 11 → 17/21 migration.</p></div>
+      <div class="project"><div class="project-name">Employee health app with AI<span>Insurance · AI · Mobile</span></div><p>Backend on Java 8/11 and Spring Boot, Buoy Health AI triage, Google Maps / Search API, native Android; App Store and Google Play releases.</p></div>
+      <div class="project"><div class="project-name">Insurance quoting platform<span>Insurance · US</span></div><p>Medical insurance for US small-business associations: backend, rating logic and reporting (Spring Boot, Oracle DB, Angular); reports 70% faster.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">Skills</div>
+    <dl class="skills">
+      <div class="skill-row"><dt>Languages &amp; Frameworks</dt><dd>Java 21 (ZGC, FFM) / 17 / 11 · SQL · Spring Boot 3.5 · Spring Cloud · Spring Batch · Spring Security · Netty · gRPC / Protobuf · Hibernate / JPA · React / TypeScript · JUnit 5 · Mockito · Testcontainers</dd></div>
+      <div class="skill-row"><dt>AI &amp; LLM</dt><dd>LLM integrations · Buoy Health AI assistant · AI symptom triage · external API integrations · Circuit Breaker / retry</dd></div>
+      <div class="skill-row"><dt>Infra &amp; Cloud</dt><dd>Docker · Kubernetes · Helm · Argo CD · Terraform · Yandex Cloud · Microsoft Azure · AWS · Jenkins · GitHub Actions · GitLab CI · Keycloak · OpenTelemetry · Prometheus · Grafana · Tempo · Loki</dd></div>
+      <div class="skill-row"><dt>Data &amp; Streaming</dt><dd>PostgreSQL / PostGIS · Oracle DB · MongoDB · Redis · Kafka KRaft · Schema Registry · ClickHouse · Elasticsearch</dd></div>
+      <div class="skill-row"><dt>Practices</dt><dd>DDD · System Design · microservices · event-driven · CQRS · high-load · low-latency · observability · performance tuning · contract testing · Saga / Outbox · chaos engineering · mutation / property-based testing · SLO · ADR</dd></div>
+      <div class="skill-row"><dt>Leadership</dt><dd>Architecture · System Design reviews · hiring &amp; interviews · mentoring · roadmaps · production incidents · stakeholder communication · cross-team collaboration</dd></div>
+    </dl>
+  </section>
+
+  <section class="section">
+    <div class="section-title">Education</div>
+    <div class="education">
+      <div class="edu"><div><div class="edu-name">Lobachevsky State University of Nizhny Novgorod</div><div class="edu-major">Computational Mathematics and Cybernetics · 2017 · Second degree, IT-focused</div></div></div>
+      <div class="edu"><div><div class="edu-name">RANEPA under the President of the Russian Federation</div><div class="edu-major">Public Administration · 2015 · First degree</div></div></div>
+    </div>
+  </section>
+
+  <footer class="footer"><span>Sergey Gunyashov · Java Tech Lead / Performance Architect</span><span>barhan44.github.io</span></footer>
+</div>
+</body>
+</html>

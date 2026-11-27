@@ -1,0 +1,91 @@
+SERGEY GUNYASHOV
+Java Tech Lead / Performance Architect / Distributed Systems Lead
+Moscow, Russia | Remote / Hybrid
+Email: gunyashov44@gmail.com
+LinkedIn: https://www.linkedin.com/in/sergey-gunyashov-94a18418b
+GitHub: https://github.com/barhan44
+Website: https://barhan44.github.io/
+
+SUMMARY
+Java Tech Lead / Performance Architect / Distributed Systems Lead with 12+ years of commercial development and a focus on Highload, Low-Latency and System Design. Current flagship: a low-latency matching engine on Java 21 (ZGC) / Netty with binary TCP, an off-heap FFM ring and an mmap journal — p99 399 µs, RPO ≤ 2 ms. Alongside it, a money contour built on an append-only double-entry ledger with idempotency, Saga and transactional outbox, validated by property-based, mutation and chaos testing.
+Scale and leadership are proven by a search platform with 300M+ records and 1,200 RPS at 99.95% SLA: I designed the core from scratch, cut search p95 from 850 to 340 ms, and ran a zero-downtime migration from Java 11 to Java 17/21 and Spring Boot 3. I led a cross-functional team of 7 (3 backend, 2 QA, 2 analysts), then took charge of a 3-developer strike team on the new low-latency core while keeping architectural oversight of the search platform.
+Engineering maturity: ADRs and System Design reviews, SLOs and burn-rate, chaos/soak campaigns, mutation and property-based testing, contract gates and zero-downtime migrations; my stack includes Kafka, ClickHouse, PostgreSQL, Redis, Elasticsearch, Kubernetes and OpenTelemetry.
+Format: remote / hybrid; full-time, part-time or project-based engagement.
+
+KEY METRICS
+- 12+ years in backend
+- 300M+ records in the search platform
+- 1,200 RPS and 99.95% SLA
+- p99 399 µs, RPO ≤ 2 ms in the matching engine
+- search p95 reduced from 850 to 340 ms
+
+EXPERIENCE
+
+Neoflex - Java Tech Lead
+Apr 2021 - Present (5 years 9 months)
+System integration and high-load software development for large enterprise customers. I ran two critical systems sequentially: started by designing and launching the search platform (team of 7, 99.95% SLA, L3), and after it reached stable production and moved to support, took the lead on a new flagship low-latency core (a 3-developer strike team) while retaining architectural oversight of the first platform.
+
+Transport capacity management platform (2024 - Present) - current flagship
+Tech Lead / Senior Lead Java Backend Engineer | team of 3 developers | core built personally
+Distributed system for reserving and trading capacity slots (trips, loading windows, routes): 9 services, 12 Maven modules, 16 Kafka topics, Kubernetes. Key requirements: money-contour integrity, event reliability and minimal latency.
+- Designed and personally implemented the matching engine on Java 21 (ZGC) / Netty with a binary TCP protocol, 4 FNV-1a shards and an off-heap FFM ring — p99 399 µs; fault tolerance (RPO ≤ 2 ms) via an mmap journal with CRC32C, group fsync and snapshot + replay.
+- Built an append-only double-entry ledger, SERIALIZABLE reservations and trip-execution orchestration via Saga + transactional outbox with fencing on PostgreSQL advisory locks — zero unbalanced entries in E2E and chaos tests.
+- Moved inter-service communication to Kafka 3.9 KRaft with Schema Registry (BACKWARD) and outbox/inbox patterns, eliminating event loss and duplication under broker failures.
+- Built streaming GPS telemetry ingestion (gRPC/HTTP → Kafka → ClickHouse, ~5k readings/s, data freshness < 1 s) and introduced hybrid search on Elasticsearch 8.17 (BM25 + kNN + RRF, ONNX MiniLM), raising recall@10 from 0.909 to 0.955 with zero-downtime reindexing.
+- Eliminated network spikes (TCP_NODELAY), shard skew and off-heap memory leaks during snapshots, confirming stability with a series of chaos campaigns (recovery ≤ 5 min) and a 24-hour soak test without OOM.
+- Built end-to-end tracing and SLO alerting (OpenTelemetry, Prometheus, Grafana, Tempo, Loki), an authorization contour on Keycloak OIDC + RBAC + Redis rate limiting, and an operator web console on React 19 / TypeScript.
+- Led a team of 3 developers: decomposition by contracts, code review, architecture reviews (ADRs) and personal development of the critical core.
+- Built CI/CD quality gates in GitLab CI (ArchUnit architecture tests, mutation/property-based testing, contract compatibility checks and operational runbooks), reducing regression risk on releases.
+Stack: Java 21 (ZGC, FFM), Spring Boot 3.5, Netty, Raw TCP, gRPC/Protobuf, Kafka 3.9 KRaft, Schema Registry, PostgreSQL 16/PostGIS, Redis 7.2, ClickHouse 24.8, Elasticsearch 8.17, Keycloak 26, Kubernetes, Helm, GitLab CI, OpenTelemetry, Prometheus, Grafana, React 19, TypeScript.
+
+Search platform for a top-3 bank (Apr 2021 - Present; first chronologically, in L3 support)
+A distributed platform of 10+ microservices with database clusters holding 300M+ records, peak load up to 1,200 RPS and 99.95% SLA. Designed from scratch, taken to production and handed over to L3 support. Role: Tech Lead of a cross-functional team of 7 (3 backend, 2 QA, 2 systems analysts).
+- Designed the platform architecture from scratch for horizontal scaling, increasing throughput 2.5×.
+- Profiled and reworked complex SQL queries and PostgreSQL indexes, cutting p95 latency by 60% (from 850 to 340 ms).
+- Moved critical synchronous chains to Apache Kafka (with idempotency, retry and DLQ) and introduced a distributed Redis cache, cutting primary database load by 40% at peak traffic.
+- Led a phased migration of 10+ microservices from Java 11 to Java 17/21 and from Spring Boot 2 to Spring Boot 3 with no downtime, reducing Kubernetes pod memory consumption by 20% on average.
+- Built SLI-based monitoring and alerting (Prometheus, Grafana, centralized logs) and, as the last escalation line (L3), cut MTTR in half.
+- Built the team of 7 from scratch (50+ interviews), introduced onboarding and mentoring, reducing time to planned productivity for new hires to 3 weeks.
+- Introduced regular System Design reviews, mandatory code review and static analysis (SonarQube), reducing defect density in releases.
+Stack: Java 17/21, Spring Boot 3, Spring Framework, Spring Batch, PostgreSQL, Apache Kafka, Redis, Kubernetes, Docker, GitLab CI / Jenkins, Prometheus, Grafana, private cloud
+
+Emergn (ex. Return on Intelligence) - Senior Full-stack / Java Developer
+Mar 2019 - Apr 2021 (2 years 2 months)
+International consulting | Insurance
+Projects: a mobile health app with an AI assistant and an insurance product quoting platform for US small-business associations.
+- Designed and implemented the health app backend architecture on Java 8/11 and Spring Boot, taking the product to successful App Store and Google Play releases.
+- Integrated external services (Buoy Health AI symptom triage, Google Maps and Google Search API), applying Circuit Breaker and retry patterns to shield user flows from third-party gateway failures.
+- Optimised the insurance quoting and analytical reporting module (Spring Boot, Oracle DB): fixed critical business-logic defects and cut complex report generation time by 70% (from minutes to seconds).
+- Developed native Android client functionality (biometrics, push notifications, offline mode and data sync), reducing sync errors by 35%.
+Stack: Java 8/11, Spring Boot, Oracle DB, MongoDB, Microsoft Azure, Android SDK, Angular, Bitbucket
+
+Luxoft - Senior Java Developer
+Sep 2017 - Feb 2019 (1 year 6 months)
+Retail | WMS
+High-load warehouse management system (WMS) for a large federal retailer.
+- Developed core WMS backend functionality on Java 8 and Spring for real-time warehouse operations with peak load up to 500k operations per day.
+- Implemented and maintained bidirectional REST/SOAP integration between the WMS and SAP ERP, automating order and stock exchange and cutting manual operations by 30%.
+- Owned production stability during peak periods: diagnosed Oracle DB bottlenecks, optimised queries and resolved critical incidents promptly.
+Stack: Java 8, Spring, Oracle DB, SAP ERP, REST/SOAP, JavaFX, Jenkins
+
+Early experience - Java Developer
+Jun 2014 - Aug 2017 (3 years 3 months)
+Commercial development of enterprise web applications and services on Java / Spring / SQL across the full SDLC: relational schema design, REST API development, test coverage and release support.
+
+SELECTED PROJECTS
+- Transport capacity management platform (Transport, Low-latency, Event-driven, High-load): 9 services, Kafka 3.9 KRaft, Schema Registry, PostgreSQL/PostGIS, ClickHouse, Elasticsearch 8.17, Kubernetes, Helm; matching engine on Java 21 (ZGC, FFM) / Netty — p99 399 µs, RPO ≤ 2 ms, 10/10 chaos campaigns.
+- Search platform for a top-3 bank (High-load, Search): 10+ microservices, database clusters with 300M+ records, up to 1,200 RPS, 99.95% SLA, p95 reduced from 850 to 340 ms.
+- Employee health app with an AI assistant (Insurance, AI, Mobile): backend on Java 8/11 and Spring Boot, Buoy Health AI symptom triage, Google Maps / Search API, Android native features; App Store and Google Play releases.
+- Insurance quoting platform (Insurance, US): medical insurance for US small-business associations; backend, rating logic and reporting with Spring / Spring Boot, Oracle DB and Angular; complex report generation time cut by 70%.
+
+SKILLS
+Languages and Frameworks: Java 21 (ZGC, FFM) / 17 / 11, SQL, Bash, Spring Boot 3.5, Spring Cloud, Spring Batch, Spring Security, Netty, gRPC / Protobuf, Hibernate / JPA, React / TypeScript, JUnit 5, Mockito, Testcontainers
+AI and LLM: LLM integrations, Buoy Health AI assistant, AI symptom triage, external API integrations, Circuit Breaker / retry
+Infrastructure and Cloud: Docker, Kubernetes, Helm, Argo CD, Terraform, Yandex Cloud, Microsoft Azure, AWS, Jenkins, GitHub Actions, GitLab CI, Keycloak, OpenTelemetry, Prometheus, Grafana, Tempo, Loki
+Data and Streaming: PostgreSQL / PostGIS, Oracle DB, MongoDB, Redis, Kafka KRaft, Schema Registry, ClickHouse, Elasticsearch
+Practices: DDD, microservices, event-driven, CQRS, high-load, low-latency, observability, performance tuning, contract testing, code review, Saga / Outbox, idempotency, chaos engineering, mutation / property-based testing, SLO, ADR
+Leadership: architecture, System Design reviews, hiring and interviews, mentoring, roadmaps, production incidents, stakeholder communication, cross-team collaboration
+
+EDUCATION
+Lobachevsky State University of Nizhny Novgorod - Computational Mathematics and Cybernetics, 2017 (second degree, IT-focused)
+RANEPA under the President of the Russian Federation - Public Administration, 2015 (first degree)

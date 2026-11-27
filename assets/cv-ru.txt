@@ -1,0 +1,91 @@
+СЕРГЕЙ ГУНЯШОВ
+Java Tech Lead / Performance Architect / Distributed Systems Lead
+Москва, Россия | Удалённо / гибрид
+Email: gunyashov44@gmail.com
+LinkedIn: https://www.linkedin.com/in/sergey-gunyashov-94a18418b
+GitHub: https://github.com/barhan44
+Сайт: https://barhan44.github.io/
+
+ПРОФИЛЬ
+Java Tech Lead / Performance Architect / Distributed Systems Lead с 12+ годами коммерческой разработки и специализацией на Highload, Low-Latency и System Design. Текущий флагман — low-latency matching-engine на Java 21 (ZGC) / Netty с бинарным TCP, off-heap FFM ring и mmap-журналом: p99 399 мкс, RPO ≤ 2 мс. Рядом — денежный контур на append-only double-entry ledger с идемпотентностью, Saga и transactional outbox, подтверждённый property-based, mutation- и chaos-тестами.
+Масштаб и лидерство подтверждены поисковой платформой на 300+ млн записей и 1200 RPS с SLA 99.95%: спроектировал ядро с нуля, снизил p95 поиска с 850 до 340 мс, провёл zero-downtime миграцию с Java 11 на Java 17/21 и Spring Boot 3. Руководил кросс-функциональной командой из 7 человек (3 backend, 2 QA, 2 аналитика), затем возглавил ударную группу из 3 разработчиков на новом low-latency ядре, сохранив архитектурный надзор за поисковой платформой.
+Инженерная зрелость — ADR и System Design-ревью, SLO и burn-rate, chaos/soak-кампании, мутационное и property-based тестирование, контрактные гейты и миграции без простоя; стек включает Kafka, ClickHouse, PostgreSQL, Redis, Elasticsearch, Kubernetes и OpenTelemetry.
+Формат: удалённо / гибрид; полная, частичная занятость или проектная работа.
+
+КЛЮЧЕВЫЕ МЕТРИКИ
+- 12+ лет в backend
+- 300+ млн записей в поисковой платформе
+- 1200 RPS и SLA 99.95%
+- p99 399 мкс, RPO ≤ 2 мс в matching-engine
+- p95 поиска снижен с 850 до 340 мс
+
+ОПЫТ
+
+Neoflex — Java Tech Lead
+Апр 2021 — наст. время (5 лет 9 мес)
+Системная интеграция и разработка высоконагруженного ПО для крупных корпоративных заказчиков. Последовательно вёл две критичные системы: начал с проектирования и запуска поисковой платформы (команда 7 человек, SLA 99.95%, L3), а после её вывода в стабильный продакшен и перевода на сопровождение возглавил разработку нового флагманского low-latency ядра (ударная группа из 3 разработчиков), сохранив архитектурный надзор за первой платформой.
+
+Платформа управления транспортными мощностями (2024 — наст. время) — текущий флагман
+Tech Lead / Senior Lead Java Backend Engineer | команда из 3 разработчиков | ядро реализовал лично
+Распределённая система резервирования и торговли слотами провозной способности (рейсы, погрузочные окна, маршруты): 9 сервисов, 12 Maven-модулей, 16 Kafka-топиков, Kubernetes. Ключевые требования — целостность денежного контура, событийная надёжность и минимальные задержки.
+- Спроектировал и лично реализовал matching-engine на Java 21 (ZGC) / Netty с бинарным TCP-протоколом, 4 FNV-1a шардами и off-heap FFM кольцевым буфером — достиг p99 399 мкс; обеспечил отказоустойчивость (RPO ≤ 2 мс) через mmap-журнал с CRC32C, group fsync и snapshot + replay.
+- Построил append-only double-entry ledger, SERIALIZABLE-резервы и оркестрацию исполнения рейсов через Saga + transactional outbox с fencing на PostgreSQL advisory locks — добился 0 несбалансированных проводок в E2E и chaos-тестах.
+- Перевёл взаимодействие сервисов на Kafka 3.9 KRaft со Schema Registry (BACKWARD) и паттернами outbox/inbox, исключив потерю и дублирование событий при сбоях брокера.
+- Организовал потоковую загрузку GPS-телеметрии (gRPC/HTTP → Kafka → ClickHouse, ~5k readings/s, свежесть данных < 1 с) и внедрил гибридный поиск на Elasticsearch 8.17 (BM25 + kNN + RRF, ONNX MiniLM), подняв recall@10 с 0.909 до 0.955 без простоя при переиндексации.
+- Устранил сетевые спайки (TCP_NODELAY), перекос шардов и утечки off-heap памяти при снапшотах, подтвердив стабильность серией chaos-кампаний (восстановление ≤ 5 мин) и 24-часовым soak-прогоном без OOM.
+- Выстроил сквозной трейсинг и SLO-алертинг (OpenTelemetry, Prometheus, Grafana, Tempo, Loki), контур авторизации на Keycloak OIDC + RBAC + Redis rate-limiting и веб-консоль оператора на React 19 / TypeScript.
+- Возглавил команду из 3 разработчиков: декомпозиция по контрактам, code review, архитектурные ревью (ADR) и личная разработка критичного ядра.
+- Выстроил CI/CD quality gates в GitLab CI (архитектурные тесты ArchUnit, mutation/property-based тестирование, контроль совместимости контрактов и эксплуатационные runbooks), сократив риск регрессий на релизах.
+Стек: Java 21 (ZGC, FFM), Spring Boot 3.5, Netty, Raw TCP, gRPC/Protobuf, Kafka 3.9 KRaft, Schema Registry, PostgreSQL 16/PostGIS, Redis 7.2, ClickHouse 24.8, Elasticsearch 8.17, Keycloak 26, Kubernetes, Helm, GitLab CI, OpenTelemetry, Prometheus, Grafana, React 19, TypeScript.
+
+Поисковая платформа для банка из топ-3 (Апр 2021 — наст. время; первый хронологически проект, на L3-сопровождении)
+Распределённая платформа из 10+ микросервисов с кластерами БД на 300+ млн записей, пиковой нагрузкой до 1200 RPS и SLA 99.95%. Спроектирована с нуля, выведена в продакшен и передана в режим сопровождения (L3). Роль — Tech Lead кросс-функциональной команды из 7 человек (3 backend, 2 QA, 2 системных аналитика).
+- Спроектировал архитектуру платформы с нуля под горизонтальное масштабирование, увеличив пропускную способность в 2.5 раза.
+- Провёл профилирование и переработку сложных SQL-запросов и индексов PostgreSQL, снизив p95 latency на 60% (с 850 до 340 мс).
+- Перевёл критичные синхронные цепочки на Apache Kafka (с идемпотентностью, retry и DLQ) и внедрил распределённый кэш Redis, снизив нагрузку на основную БД на 40% при пиковом трафике.
+- Возглавил поэтапную миграцию 10+ микросервисов с Java 11 на Java 17/21 и со Spring Boot 2 на Spring Boot 3 без остановки сервиса, сократив потребление памяти подами в Kubernetes в среднем на 20%.
+- Выстроил мониторинг и алертинг по SLI (Prometheus, Grafana, централизованные логи) и как последняя линия эскалации (L3) сократил MTTR вдвое.
+- Собрал команду из 7 человек с нуля (проведено 50+ собеседований), внедрил онбординг и менторство, сократив выход новичков на плановую производительность до 3 недель.
+- Внедрил регулярные System Design-ревью, обязательный code review и статический анализ (SonarQube), снизив плотность дефектов в релизах.
+Стек: Java 17/21, Spring Boot 3, Spring Framework, Spring Batch, PostgreSQL, Apache Kafka, Redis, Kubernetes, Docker, GitLab CI / Jenkins, Prometheus, Grafana, частное облако
+
+Emergn (ex. Return on Intelligence) — Senior Full-stack / Java Developer
+Мар 2019 — Апр 2021 (2 года 2 мес)
+Международный консалтинг | Страхование
+Проекты: мобильное health-приложение с AI-ассистентом и платформа расчёта страховых продуктов для ассоциаций малого бизнеса США.
+- Спроектировал и реализовал серверную архитектуру health-приложения на Java 8/11 и Spring Boot, доведя продукт до успешных релизов в App Store и Google Play.
+- Интегрировал внешние сервисы (Buoy Health AI-триаж симптомов, Google Maps и Google Search API), внедрив паттерны Circuit Breaker и retry-политики для защиты пользовательских сценариев от сбоев сторонних шлюзов.
+- Оптимизировал модуль расчёта страховых котировок и генерации аналитических отчётов (Spring Boot, Oracle DB): устранил критические дефекты бизнес-логики и сократил время формирования сложных отчётов на 70% (с минут до секунд).
+- Разработал нативный клиентский функционал под Android (биометрия, push-уведомления, офлайн-режим и синхронизация данных), снизив количество ошибок синхронизации на 35%.
+Стек: Java 8/11, Spring Boot, Oracle DB, MongoDB, Microsoft Azure, Android SDK, Angular, Bitbucket
+
+Luxoft — Senior Java Developer
+Сен 2017 — Фев 2019 (1 год 6 мес)
+Ритейл | WMS
+Высоконагруженная система управления складом (WMS) для крупного федерального ритейлера.
+- Разрабатывал ключевой backend-функционал WMS на Java 8 и Spring для обработки складских операций в реальном времени с пиковой нагрузкой до 500 тыс. операций в сутки.
+- Реализовал и поддерживал двустороннюю REST/SOAP-интеграцию WMS с корпоративной системой SAP ERP, автоматизировав обмен заказами и остатками и сократив объём ручных операций на 30%.
+- Отвечал за стабильность продуктивной среды в пиковые периоды: проводил диагностику узких мест в Oracle DB, оптимизировал запросы и оперативно устранял критические инциденты.
+Стек: Java 8, Spring, Oracle DB, SAP ERP, REST/SOAP, JavaFX, Jenkins
+
+Ранний опыт — Java Developer
+Июн 2014 — Авг 2017 (3 года 3 мес)
+Коммерческая разработка корпоративных веб-приложений и сервисов на стеке Java / Spring / SQL в полном цикле SDLC: проектирование реляционных схем БД, разработка REST API, покрытие кода тестами и сопровождение релизов.
+
+ИЗБРАННЫЕ ПРОЕКТЫ
+- Платформа управления транспортными мощностями (Транспорт, Low-latency, Event-driven, High-load): 9 сервисов, Kafka 3.9 KRaft, Schema Registry, PostgreSQL/PostGIS, ClickHouse, Elasticsearch 8.17, Kubernetes, Helm; matching-engine на Java 21 (ZGC, FFM) / Netty — p99 399 мкс, RPO ≤ 2 мс, 10/10 chaos-кампаний.
+- Поисковая платформа для банка из топ-3 (High-load, Поиск): 10+ микросервисов, кластеры БД на 300+ млн записей, до 1200 RPS, SLA 99.95%, p95 снижен с 850 до 340 мс.
+- Health-приложение с AI-ассистентом (Страхование, AI, Mobile): backend на Java 8/11 и Spring Boot, Buoy Health AI-триаж симптомов, Google Maps / Search API, native-функции Android; релизы в App Store и Google Play.
+- Платформа расчёта страховок для ассоциаций (Страхование, США): медицинское страхование для ассоциаций малого бизнеса США; backend, расчётная логика и отчётность на Spring / Spring Boot, Oracle DB и Angular; время формирования сложных отчётов сокращено на 70%.
+
+НАВЫКИ
+Языки и фреймворки: Java 21 (ZGC, FFM) / 17 / 11, SQL, Bash, Spring Boot 3.5, Spring Cloud, Spring Batch, Spring Security, Netty, gRPC / Protobuf, Hibernate / JPA, React / TypeScript, JUnit 5, Mockito, Testcontainers
+AI и LLM: LLM-интеграции, AI-ассистент Buoy Health, AI-триаж симптомов, внешние API-интеграции, Circuit Breaker / retry
+Инфраструктура и облака: Docker, Kubernetes, Helm, Argo CD, Terraform, Yandex Cloud, Microsoft Azure, AWS, Jenkins, GitHub Actions, GitLab CI, Keycloak, OpenTelemetry, Prometheus, Grafana, Tempo, Loki
+Данные и стриминг: PostgreSQL / PostGIS, Oracle DB, MongoDB, Redis, Kafka KRaft, Schema Registry, ClickHouse, Elasticsearch
+Практики: DDD, микросервисы, event-driven, CQRS, high-load, low-latency, наблюдаемость, performance tuning, контрактное тестирование, code review, Saga / Outbox, идемпотентность, chaos engineering, mutation / property-based testing, SLO, ADR
+Лидерство: архитектура, System Design-ревью, найм и интервью, менторинг, роадмапы, инциденты в проде, коммуникация со стейкхолдерами, кросс-командная работа
+
+ОБРАЗОВАНИЕ
+ННГУ им. Н. И. Лобачевского — Высшая математика и кибернетика, 2017 (второе высшее, профильное для IT)
+РАНХиГС при Президенте Российской Федерации — Государственное и муниципальное управление, 2015 (первое высшее)
