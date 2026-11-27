@@ -1,0 +1,277 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Sergey Gunyashov",
+    "label": "Java Tech Lead / Senior Java Developer",
+    "image": "https://barhan44.github.io/assets/avatar.jpg",
+    "email": "gunyashov44@gmail.com",
+    "phone": "",
+    "url": "https://barhan44.github.io/",
+    "summary": "Java Tech Lead with 12+ years of backend experience across banking, insurance and high-load search. I own architecture, reliability, performance and team growth — from platform core to production releases. I use AI tooling for code review, tests, documentation and incident analysis.",
+    "location": {
+      "address": "",
+      "postalCode": "",
+      "city": "Moscow",
+      "countryCode": "RU",
+      "region": ""
+    },
+    "profiles": [
+      {
+        "network": "LinkedIn",
+        "username": "sergey-gunyashov-94a18418b",
+        "url": "https://www.linkedin.com/in/sergey-gunyashov-94a18418b"
+      },
+      {
+        "network": "GitHub",
+        "username": "barhan44",
+        "url": "https://github.com/barhan44"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "Neoflex",
+      "position": "Java Tech Lead",
+      "url": "",
+      "startDate": "2020-11",
+      "endDate": "",
+      "summary": "Search platform for loosely structured data for a top-3 Russian bank: 10+ microservices, hundreds of millions of records and up to 1200 RPS.",
+      "highlights": [
+        "Grew from Senior Java Developer to Tech Lead: 3 years owning architecture and technical quality.",
+        "Designed and built the core search platform and key microservices: 10+ services, hundreds of millions of records, up to 1200 RPS.",
+        "Led Java 11 to 17/21 and Spring Boot 2 to 3 migrations.",
+        "Moved part of synchronous HTTP-REST interactions to Kafka and introduced Redis caching.",
+        "Ran a series of large-scale refactorings: lower latency and higher search RPS.",
+        "Bring AI-assisted development into the team: code review, test generation, documentation and incident analysis.",
+        "Owned hiring: interviews and candidate decisions. Team of 7: 3 developers, 2 QA, 2 analysts.",
+        "Provided production support, including last-line escalation."
+      ]
+    },
+    {
+      "name": "Emergn",
+      "position": "Senior Java Developer",
+      "url": "",
+      "startDate": "2018-05",
+      "endDate": "2020-11",
+      "summary": "Two products: an AI-powered employee health app and a quoting platform for US small-business associations.",
+      "highlights": [
+        "Delivered the backend for a successful Google Play and App Store launch.",
+        "Integrated Buoy Health (AI symptom assistant), Google Maps and Google Search.",
+        "Implemented Android native features: push notifications, biometrics, calendar, offline mode and third-party SDKs.",
+        "Built the backend of a US small-business association insurance quoting platform with Spring / Spring Boot and Oracle DB.",
+        "Reworked report generation and fixed defects in the rating logic.",
+        "Worked in teams of 12 and 7."
+      ]
+    },
+    {
+      "name": "Luxoft",
+      "position": "Senior Java Developer",
+      "url": "",
+      "startDate": "2017-08",
+      "endDate": "2018-05",
+      "summary": "WMS enhancements for a large Russian retailer: backend, SAP ERP integration and production support.",
+      "highlights": [
+        "Developed the backend of a WMS for a large Russian retailer.",
+        "Worked on WMS integration with SAP ERP.",
+        "Owned system stability: fast diagnosis and resolution of production incidents and defects.",
+        "Worked with Oracle DB and a JavaFX frontend."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Lobachevsky State University of Nizhny Novgorod",
+      "url": "",
+      "area": "Computational Mathematics and Cybernetics",
+      "studyType": "Second degree, IT-focused",
+      "startDate": "",
+      "endDate": "2017",
+      "score": "",
+      "courses": []
+    },
+    {
+      "institution": "RANEPA under the President of the Russian Federation",
+      "url": "",
+      "area": "Public Administration",
+      "studyType": "First degree",
+      "startDate": "",
+      "endDate": "2015",
+      "score": "",
+      "courses": []
+    }
+  ],
+  "skills": [
+    {
+      "name": "Java",
+      "level": "Expert",
+      "keywords": [
+        "Java 11",
+        "Java 17",
+        "Java 21",
+        "Spring Boot 3",
+        "Spring Batch",
+        "Spring Security",
+        "Hibernate / JPA"
+      ]
+    },
+    {
+      "name": "Architecture",
+      "level": "Expert",
+      "keywords": [
+        "DDD",
+        "Microservices",
+        "Event-driven architecture",
+        "CQRS",
+        "High-load systems"
+      ]
+    },
+    {
+      "name": "AI and LLM",
+      "level": "Advanced",
+      "keywords": [
+        "LLM integrations",
+        "AI-assisted development",
+        "Prompt engineering",
+        "AI code review",
+        "Test generation",
+        "Evaluation and guardrails"
+      ]
+    },
+    {
+      "name": "Data and Streaming",
+      "level": "Advanced",
+      "keywords": [
+        "PostgreSQL",
+        "Oracle DB",
+        "MongoDB",
+        "Redis",
+        "Apache Kafka",
+        "Schema Registry"
+      ]
+    },
+    {
+      "name": "Infrastructure and Cloud",
+      "level": "Advanced",
+      "keywords": [
+        "Docker",
+        "Kubernetes",
+        "Helm",
+        "Argo CD",
+        "Terraform",
+        "Yandex Cloud",
+        "Azure",
+        "AWS",
+        "Jenkins",
+        "GitHub Actions",
+        "GitLab CI"
+      ]
+    },
+    {
+      "name": "Observability and Performance",
+      "level": "Advanced",
+      "keywords": [
+        "Prometheus",
+        "Grafana",
+        "Performance tuning",
+        "Contract testing",
+        "Code review"
+      ]
+    },
+    {
+      "name": "Leadership",
+      "level": "Expert",
+      "keywords": [
+        "Architecture ownership",
+        "Hiring and interviews",
+        "Mentoring",
+        "Roadmaps",
+        "Production incidents",
+        "Stakeholder communication",
+        "Cross-team collaboration"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Search platform for a top-3 bank",
+      "description": "Microservice landscape for collecting, preparing and searching loosely structured data: 10+ services, hundreds of millions of records and up to 1200 RPS.",
+      "highlights": [
+        "Designed the core and key microservices.",
+        "Moved part of HTTP-REST integrations to Kafka and introduced Redis caching.",
+        "Led Java 11 to 17/21 and Spring Boot 2 to 3 migrations."
+      ],
+      "keywords": [
+        "Java 17/21",
+        "Spring Boot",
+        "Spring Batch",
+        "PostgreSQL",
+        "Kafka",
+        "Redis",
+        "Kubernetes"
+      ],
+      "startDate": "2020-11",
+      "endDate": "",
+      "url": "",
+      "roles": [
+        "Java Tech Lead"
+      ],
+      "entity": "Neoflex",
+      "type": "project"
+    },
+    {
+      "name": "Employee health app with an AI assistant",
+      "description": "Mobile app with benefits, health services and the Buoy Health AI assistant — from backend to Android native features.",
+      "highlights": [
+        "Delivered the backend for a successful Google Play and App Store launch.",
+        "Integrated the Buoy Health AI assistant, Google Maps and Google Search.",
+        "Implemented push notifications, biometrics, calendar, offline mode and third-party SDKs."
+      ],
+      "keywords": [
+        "Java 8/11",
+        "Spring Boot",
+        "Oracle DB",
+        "MongoDB",
+        "Azure",
+        "Android SDK",
+        "AI integration"
+      ],
+      "startDate": "2018-05",
+      "endDate": "2019-11",
+      "url": "",
+      "roles": [
+        "Senior Java Developer"
+      ],
+      "entity": "Emergn",
+      "type": "project"
+    },
+    {
+      "name": "Insurance quoting platform for associations",
+      "description": "Medical insurance quoting platform for US small-business associations: backend, rating logic and reporting.",
+      "highlights": [
+        "Built the backend with Spring / Spring Boot and Oracle DB.",
+        "Reworked report generation and fixed defects in the rating logic.",
+        "Worked with an Angular frontend."
+      ],
+      "keywords": [
+        "Java 8/11",
+        "Spring",
+        "Spring Boot",
+        "Oracle DB",
+        "Angular"
+      ],
+      "startDate": "2019-11",
+      "endDate": "2020-11",
+      "url": "",
+      "roles": [
+        "Senior Java Developer"
+      ],
+      "entity": "Emergn",
+      "type": "project"
+    }
+  ],
+  "meta": {
+    "canonical": "https://barhan44.github.io/assets/cv.json",
+    "version": "v1.0.0",
+    "lastModified": "2026-11-27T00:00:00Z"
+  }
+}

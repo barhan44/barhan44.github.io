@@ -1,0 +1,73 @@
+SERGEY GUNYASHOV
+Java Tech Lead / Senior Java Developer
+Moscow, Russia | Remote / Hybrid
+Email: gunyashov44@gmail.com
+LinkedIn: https://www.linkedin.com/in/sergey-gunyashov-94a18418b
+GitHub: https://github.com/barhan44
+Website: https://barhan44.github.io/
+
+SUMMARY
+Java Tech Lead with 12+ years of backend experience across banking, insurance and high-load search. I own architecture, reliability, performance and team growth - from platform core to production releases. I use AI tooling for code review, tests, documentation and incident analysis.
+
+KEY METRICS
+- 12+ years in backend
+- 10+ microservices in production
+- 1200 RPS search
+- 100M+ records in search
+
+EXPERIENCE
+
+Neoflex - Java Tech Lead
+2020 - Present
+Top-3 Russian bank | Regulatory workflows
+Search platform for loosely structured data: 10+ microservices, hundreds of millions of records and up to 1200 RPS.
+- Grew from Senior Java Developer to Tech Lead: 3 years owning architecture and technical quality.
+- Designed and built the core search platform and key microservices: 10+ services, hundreds of millions of records, up to 1200 RPS.
+- Led Java 11 to 17/21 and Spring Boot 2 to 3 migrations.
+- Moved part of synchronous HTTP-REST interactions to Kafka and introduced Redis caching.
+- Ran a series of large-scale refactorings: lower latency and higher search RPS.
+- Bring AI-assisted development into the team: code review, test generation, documentation and incident analysis.
+- Owned hiring: interviews and candidate decisions. Team of 7: 3 developers, 2 QA, 2 analysts.
+- Provided production support, including last-line escalation.
+Stack: Java 17/21, Spring Boot, Spring Batch, PostgreSQL, Kafka, Redis, Kubernetes, Jenkins, Grafana, Prometheus, private cloud
+
+Emergn - Senior Java Developer
+2018 - 2020
+International consulting | Insurance
+Two products: an AI-powered employee health app and a quoting platform for US small-business associations.
+- Delivered the backend for a successful Google Play and App Store launch.
+- Integrated Buoy Health (AI symptom assistant), Google Maps and Google Search.
+- Implemented Android native features: push notifications, biometrics, calendar, offline mode and third-party SDKs.
+- Built the backend of a US small-business association insurance quoting platform with Spring / Spring Boot and Oracle DB.
+- Reworked report generation and fixed defects in the rating logic.
+- Worked in teams of 12 and 7.
+Stack: Java 8/11, Spring Boot, Oracle DB, MongoDB, Azure, Android SDK, Angular, Bitbucket
+
+Luxoft - Senior Java Developer
+2017 - 2018
+Retail | WMS
+WMS enhancements for a large Russian retailer: backend, SAP ERP integration and production support.
+- Developed the backend of a WMS for a large Russian retailer.
+- Worked on WMS integration with SAP ERP.
+- Owned system stability: fast diagnosis and resolution of production incidents and defects.
+- Worked with Oracle DB and a JavaFX frontend.
+Stack: Java 8, Spring, JavaFX, Oracle DB, SAP ERP, REST/SOAP, Jenkins
+
+2014 - 2017: early experience (details on request)
+
+SELECTED PROJECTS
+- Search platform for a top-3 bank (High-load, Search): microservice landscape for collecting, preparing and searching loosely structured data: 10+ services, hundreds of millions of records and up to 1200 RPS.
+- Employee health app with an AI assistant (Insurance, AI, Mobile): mobile app with benefits, health services and the Buoy Health AI assistant; backend plus Android native features; Google Play and App Store launch.
+- Insurance quoting platform (Insurance, US): medical insurance quoting for US small-business associations; backend, rating logic and reporting with Spring / Spring Boot, Oracle DB and Angular.
+
+SKILLS
+Languages and Frameworks: Java 11/17/21, SQL, Bash, Spring Boot 3, Spring Cloud, Spring Batch, Spring Security, Hibernate / JPA, JUnit 5, Mockito, Testcontainers
+AI and LLM: LLM integrations, AI-assisted development, prompt engineering, AI code review, test generation, evaluation and guardrails
+Infrastructure and Cloud: Docker, Kubernetes, Helm, Argo CD, Terraform, Yandex Cloud, Azure, AWS, Jenkins, GitHub Actions, GitLab CI
+Data and Streaming: PostgreSQL, Oracle DB, MongoDB, Redis, Kafka, Schema Registry
+Practices: DDD, microservices, event-driven, CQRS, high-load, observability, performance tuning, contract testing, code review
+Leadership: architecture, hiring and interviews, mentoring, roadmaps, production incidents, stakeholder communication, cross-team collaboration
+
+EDUCATION
+Lobachevsky State University of Nizhny Novgorod - Computational Mathematics and Cybernetics, 2017 (second degree, IT-focused)
+RANEPA under the President of the Russian Federation - Public Administration, 2015 (first degree)

@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+
+  <!-- Тема применяется до первой отрисовки, чтобы не было «мигания» -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      var storage = {
+        get: function (key) {
+          try { return window.localStorage.getItem(key); } catch (error) { return null; }
+        }
+      };
+      var theme = storage.get('sg-theme');
+      if (theme !== 'light' && theme !== 'dark' && theme !== 'auto') theme = 'auto';
+      var dark = theme === 'dark' ||
+        (theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.dataset.theme = theme;
+      root.classList.add(dark ? 'theme-dark' : 'theme-light');
+      root.style.colorScheme = dark ? 'dark' : 'light';
+      var language = storage.get('sg-lang');
+      if (language === 'en' || language === 'ru') root.lang = language;
+    })();
+  </script>
+
+  <title>Sergey Gunyashov — Java Tech Lead / Senior Java Developer</title>
+  <meta name="description" content="Java Tech Lead с 12+ годами опыта в backend, финтехе и страховании. Микросервисы, Kafka, Kubernetes, high-load и AI-инструменты в инженерной практике. Открыт к предложениям.">
+  <meta name="author" content="Sergey Gunyashov">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="canonical" href="https://barhan44.github.io/">
+  <link rel="alternate" type="text/plain" hreflang="ru" href="assets/cv-ru.txt" title="CV — текстовая версия (RU)">
+  <link rel="alternate" type="text/plain" hreflang="en" href="assets/cv-en.txt" title="CV — plain text (EN)">
+  <link rel="alternate" type="application/json" href="assets/cv.json" title="JSON Resume">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Sergey Gunyashov">
+  <meta property="og:url" content="https://barhan44.github.io/">
+  <meta property="og:title" content="Sergey Gunyashov — Java Tech Lead / Senior Java Developer">
+  <meta property="og:description" content="12+ лет в backend, финтехе и страховании. Микросервисы, Kafka, Kubernetes, high-load и AI-инструменты в инженерной практике. Открыт к предложениям.">
+  <meta property="og:image" content="https://barhan44.github.io/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sergey Gunyashov — Java Tech Lead / Senior Java Developer">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="profile:first_name" content="Sergey">
+  <meta property="profile:last_name" content="Gunyashov">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sergey Gunyashov — Java Tech Lead / Senior Java Developer">
+  <meta name="twitter:description" content="12+ лет в backend, финтехе и страховании. Микросервисы, Kafka, Kubernetes, high-load и AI-инструменты в инженерной практике. Открыт к предложениям.">
+  <meta name="twitter:image" content="https://barhan44.github.io/assets/og-image.jpg">
+  <meta name="twitter:image:alt" content="Sergey Gunyashov — Java Tech Lead / Senior Java Developer">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Sergey Gunyashov",
+    "jobTitle": "Java Tech Lead / Senior Java Developer",
+    "description": "Java Tech Lead with 12+ years of backend, fintech and insurance experience; AI-assisted engineering and LLM integration in daily practice.",
+    "url": "https://barhan44.github.io/",
+    "image": "https://barhan44.github.io/assets/avatar.jpg",
+    "email": "mailto:gunyashov44@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Moscow",
+      "addressCountry": "RU"
+    },
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Neoflex"
+    },
+    "alumniOf": [
+      {
+        "@type": "CollegeOrUniversity",
+        "name": "Lobachevsky State University of Nizhny Novgorod"
+      },
+      {
+        "@type": "CollegeOrUniversity",
+        "name": "RANEPA under the President of the Russian Federation"
+      }
+    ],
+    "hasOccupation": {
+      "@type": "Occupation",
+      "name": "Java Tech Lead",
+      "occupationalCategory": "Software Developers"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://barhan44.github.io/"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/sergey-gunyashov-94a18418b",
+      "https://github.com/barhan44"
+    ],
+    "knowsAbout": [
+      "Java",
+      "Spring Boot",
+      "Kubernetes",
+      "Apache Kafka",
+      "Microservices",
+      "Event-Driven Architecture",
+      "Domain-Driven Design",
+      "PostgreSQL",
+      "Oracle Database",
+      "Redis",
+      "High-load Systems",
+      "Observability",
+      "AI-assisted Engineering",
+      "LLM Integration"
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip.link">Перейти к содержанию</a>
+
+  <!-- Inline SVG-спрайт: иконки в стиле Feather, без внешних библиотек -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+      <polyline points="7 10 12 15 17 10"/>
+      <line x1="12" y1="15" x2="12" y2="3"/>
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24">
+      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+      <polyline points="22,6 12,13 2,6"/>
+    </symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24">
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/>
+      <rect x="2" y="9" width="4" height="12"/>
+      <circle cx="4" cy="4" r="2"/>
+    </symbol>
+    <symbol id="i-github" viewBox="0 0 24 24">
+      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+    </symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24">
+      <line x1="7" y1="17" x2="17" y2="7"/>
+      <polyline points="7 7 17 7 17 17"/>
+    </symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24">
+      <line x1="12" y1="19" x2="12" y2="5"/>
+      <polyline points="5 12 12 5 19 12"/>
+    </symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24">
+      <polyline points="6 9 12 15 18 9"/>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="9" y="9" width="13" height="13" rx="2"/>
+      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <polyline points="20 6 9 17 4 12"/>
+    </symbol>
+    <symbol id="i-map-pin" viewBox="0 0 24 24">
+      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+      <circle cx="12" cy="10" r="3"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="5"/>
+      <line x1="12" y1="1" x2="12" y2="3"/>
+      <line x1="12" y1="21" x2="12" y2="23"/>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+      <line x1="1" y1="12" x2="3" y2="12"/>
+      <line x1="21" y1="12" x2="23" y2="12"/>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24">
+      <rect x="2" y="3" width="20" height="14" rx="2"/>
+      <line x1="8" y1="21" x2="16" y2="21"/>
+      <line x1="12" y1="17" x2="12" y2="21"/>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24">
+      <line x1="3" y1="6" x2="21" y2="6"/>
+      <line x1="3" y1="12" x2="21" y2="12"/>
+      <line x1="3" y1="18" x2="21" y2="18"/>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <line x1="18" y1="6" x2="6" y2="18"/>
+      <line x1="6" y1="6" x2="18" y2="18"/>
+    </symbol>
+    <symbol id="i-graduation" viewBox="0 0 24 24">
+      <path d="M22 10 12 5 2 10l10 5 10-5z"/>
+      <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>
+      <line x1="22" y1="10" x2="22" y2="16"/>
+    </symbol>
+    <symbol id="i-award" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="6"/>
+      <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24">
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10"/>
+      <polyline points="12 6 12 12 16 14"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home">
+        <span class="brand-mark" aria-hidden="true">SG</span>
+        <span class="brand-name brand-name--full">Sergey Gunyashov</span>
+        <span class="brand-name brand-name--short">Sergey G.</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Основная навигация" data-i18n-aria-label="nav.aria">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#about" data-nav-link data-i18n="nav.about">О себе</a></li>
+          <li><a class="nav-link" href="#experience" data-nav-link data-i18n="nav.experience">Опыт</a></li>
+          <li><a class="nav-link" href="#skills" data-nav-link data-i18n="nav.skills">Навыки</a></li>
+          <li><a class="nav-link" href="#projects" data-nav-link data-i18n="nav.projects">Проекты</a></li>
+          <li><a class="nav-link" href="#contact" data-nav-link data-i18n="nav.contact">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Язык сайта" data-i18n-aria-label="lang.aria">
+          <button class="lang-btn" type="button" data-lang="ru" lang="ru" aria-pressed="true">RU</button>
+          <button class="lang-btn" type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <!-- Тема: auto → light → dark. Иконка и aria-label обновляются в script.js -->
+        <button class="icon-btn theme-toggle" type="button" id="theme-toggle"
+          aria-label="Тема: авто. Переключить тему." title="Тема: авто">
+          <svg class="icon theme-icon theme-icon--auto" aria-hidden="true"><use href="#i-monitor"></use></svg>
+          <svg class="icon theme-icon theme-icon--light" aria-hidden="true"><use href="#i-sun"></use></svg>
+          <svg class="icon theme-icon theme-icon--dark" aria-hidden="true"><use href="#i-moon"></use></svg>
+        </button>
+
+        <button class="icon-btn menu-toggle" type="button" id="menu-toggle" aria-expanded="false"
+          aria-controls="mobile-menu" aria-label="Открыть меню" data-i18n-aria-label="nav.menuOpen">
+          <svg class="icon menu-icon menu-icon--open" aria-hidden="true"><use href="#i-menu"></use></svg>
+          <svg class="icon menu-icon menu-icon--close" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <nav class="container mobile-nav" aria-label="Мобильная навигация" data-i18n-aria-label="nav.mobileAria">
+      <ul class="mobile-nav-list">
+        <li><a class="mobile-nav-link" href="#about" data-nav-link><span class="mono" aria-hidden="true">01</span><span data-i18n="nav.about">О себе</span></a></li>
+        <li><a class="mobile-nav-link" href="#experience" data-nav-link><span class="mono" aria-hidden="true">02</span><span data-i18n="nav.experience">Опыт</span></a></li>
+        <li><a class="mobile-nav-link" href="#skills" data-nav-link><span class="mono" aria-hidden="true">03</span><span data-i18n="nav.skills">Навыки</span></a></li>
+        <li><a class="mobile-nav-link" href="#projects" data-nav-link><span class="mono" aria-hidden="true">04</span><span data-i18n="nav.projects">Проекты</span></a></li>
+        <li><a class="mobile-nav-link" href="#contact" data-nav-link><span class="mono" aria-hidden="true">05</span><span data-i18n="nav.contact">Контакты</span></a></li>
+      </ul>
+      <div class="mobile-menu-footer">
+        <a class="btn btn--accent" href="mailto:gunyashov44@gmail.com">
+          <svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg>
+          <span>gunyashov44@gmail.com</span>
+        </a>
+        <p class="mobile-menu-meta"><span data-i18n="hero.location">Москва, Россия</span><span aria-hidden="true">·</span><span>Remote / Hybrid</span></p>
+      </div>
+    </nav>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-grid-pattern" data-parallax-layer></div>
+        <div class="hero-glow hero-glow--one"></div>
+        <div class="hero-glow hero-glow--two"></div>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-hero-in style="--hero-delay: 40ms">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.eyebrow">Открыт к предложениям</span>
+          </p>
+
+          <h1 class="hero-title" id="hero-title" data-hero-in style="--hero-delay: 110ms">Sergey Gunyashov</h1>
+
+          <p class="hero-role" data-hero-in style="--hero-delay: 180ms">
+            <span>Java Tech Lead</span>
+            <span class="hero-role-sep" aria-hidden="true">/</span>
+            <span>Senior Java Developer</span>
+          </p>
+
+          <p class="hero-value" data-hero-in style="--hero-delay: 250ms" data-i18n="hero.value">
+            12+ лет в backend: банки, страхование и высоконагруженный поиск. Строю архитектуру, внедряю AI-инструменты в инженерную практику и отвечаю за результат — от ядра платформы до релиза в проде.
+          </p>
+
+          <div class="hero-actions" data-hero-in style="--hero-delay: 320ms">
+            <!-- assets/cv.pdf — актуальное CV. При изменении опыта или метрик пересоберите PDF. -->
+            <a class="btn btn--light" href="assets/cv-ru.pdf" download="Sergey-Gunyashov-CV-RU.pdf" data-cv-link>
+              <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+              <span data-i18n="hero.ctaCv">Скачать CV</span>
+              <span class="btn-hint" aria-hidden="true">PDF</span>
+            </a>
+            <a class="btn btn--ghost-light" href="#contact">
+              <span data-i18n="hero.ctaContact">Связаться</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+            </a>
+          </div>
+
+          <ul class="hero-meta" data-hero-in style="--hero-delay: 390ms">
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-map-pin"></use></svg>
+              <span data-i18n="hero.location">Москва, Россия</span>
+            </li>
+            <li class="hero-meta-divider" aria-hidden="true"></li>
+            <li><span data-i18n="hero.format">Remote / Hybrid</span></li>
+            <li class="hero-meta-divider" aria-hidden="true"></li>
+            <li><span data-i18n="hero.focus">Финтех · Страхование · High-load · AI</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" data-hero-in style="--hero-delay: 260ms">
+          <div class="hero-photo-frame">
+            <div class="hero-photo-offset" aria-hidden="true"></div>
+            <!-- Деловое фото: assets/avatar.jpg (рекомендуется 800×800, 1:1).
+                 Если фото нет, placeholder с инициалами появится автоматически. -->
+            <div class="hero-photo" data-photo-frame>
+              <span class="hero-photo-fallback" aria-hidden="true">SG</span>
+              <img src="assets/avatar.jpg" alt="Sergey Gunyashov, Java Tech Lead и Senior Java Developer"
+                width="400" height="400" fetchpriority="high" decoding="async" data-i18n-alt="hero.photoAlt" data-photo>
+            </div>
+            <div class="hero-photo-badge">
+              <span class="hero-photo-badge-value">12+</span>
+              <span class="hero-photo-badge-label" data-i18n="hero.badgeLabel">лет в backend</span>
+            </div>
+            <span class="hero-photo-code mono" aria-hidden="true">SINCE 2014</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-main">
+            <header class="section-head reveal">
+              <p class="eyebrow"><span class="eyebrow-num" aria-hidden="true">01</span><span data-i18n="about.eyebrow">О себе</span></p>
+              <h2 id="about-title" data-i18n="about.title">От архитектуры до команды</h2>
+            </header>
+
+            <div class="about-copy" data-stagger>
+              <p class="about-lead reveal" data-i18n="about.p1">
+                Java Tech Lead с 12+ годами опыта в backend. Отвечаю за систему целиком:
+                архитектуру, надёжность, производительность и рост команды.
+              </p>
+              <p class="reveal" data-i18n="about.p2">
+                Последние 6 лет — в Neoflex: разработал ядро поисковой платформы для банка из топ-3,
+                провёл миграции Java 11 → 17/21 и Spring Boot 2 → 3, перевёл часть синхронных интеграций на Kafka.
+              </p>
+              <p class="reveal" data-i18n="about.p3">
+                До этого — международные проекты в страховании: health-приложение и платформа расчёта страховок
+                для ассоциаций малого бизнеса США. Остаюсь hands-on: проектирую архитектуру, провожу code review,
+                разбираю сложные дефекты и веду команду из 7 человек.
+              </p>
+              <p class="reveal" data-i18n="about.p4">
+                AI для меня — рабочий инструмент, а не дань моде: использую LLM для code review, генерации тестов,
+                документации и разбора инцидентов, оцениваю качество и риски решений.
+              </p>
+            </div>
+          </div>
+
+          <aside class="glance-card reveal" aria-labelledby="glance-title">
+            <p class="mono-label" id="glance-title" data-i18n="about.glance">Ключевые цифры</p>
+            <div class="glance-list">
+              <div class="glance-item">
+                <span class="glance-value">3</span>
+                <span class="glance-label" data-i18n="about.stat1">года в роли Tech Lead</span>
+              </div>
+              <div class="glance-item">
+                <span class="glance-value">7</span>
+                <span class="glance-label" data-i18n="about.stat2">инженеров в команде</span>
+              </div>
+              <div class="glance-item">
+                <span class="glance-value">10+</span>
+                <span class="glance-label" data-i18n="about.stat3">микросервисов в проде</span>
+              </div>
+            </div>
+            <p class="glance-note" data-i18n="about.glanceNote">Москва · Remote / Hybrid</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="impact" aria-labelledby="impact-title">
+      <div class="container">
+        <div class="impact-head reveal">
+          <p class="eyebrow eyebrow--inverse"><span class="eyebrow-num" aria-hidden="true">↗</span><span data-i18n="impact.eyebrow">Результат</span></p>
+          <h2 id="impact-title" data-i18n="impact.title">Цифры вместо обещаний</h2>
+        </div>
+        <div class="impact-grid" data-stagger>
+          <div class="metric reveal">
+            <span class="metric-value">12+</span>
+            <span class="metric-label" data-i18n="impact.label1">лет в backend</span>
+          </div>
+          <div class="metric reveal">
+            <span class="metric-value">10+</span>
+            <span class="metric-label" data-i18n="impact.label2">микросервисов в проде</span>
+          </div>
+          <div class="metric reveal">
+            <span class="metric-value">1200</span>
+            <span class="metric-label" data-i18n="impact.label3">RPS поисковой системы</span>
+          </div>
+          <div class="metric reveal">
+            <span class="metric-value">100M+</span>
+            <span class="metric-label" data-i18n="impact.label4">записей в поиске</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section experience" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-num" aria-hidden="true">02</span><span data-i18n="experience.eyebrow">Опыт</span></p>
+          <h2 id="experience-title" data-i18n="experience.title">Опыт, который можно измерить</h2>
+          <p class="section-lead" data-i18n="experience.lead">От первой строки кода до архитектуры платформы и роста команды.</p>
+        </header>
+
+        <ol class="timeline" data-stagger>
+          <li class="timeline-item timeline-item--current reveal">
+            <p class="timeline-period mono">2020 — <span data-i18n="experience.present">наст. время</span></p>
+            <article class="job-card">
+              <header class="job-header">
+                <div>
+                  <h3 data-i18n="experience.job1.role">Java Tech Lead</h3>
+                  <p class="job-company">
+                    <span data-i18n="experience.job1.company">Neoflex</span>
+                    <span class="separator" aria-hidden="true">·</span>
+                    <span data-i18n="experience.job1.domain">Крупный банк из топ-3 · Взаимодействие с регуляторами</span>
+                  </p>
+                </div>
+                <span class="current-badge" data-i18n="experience.current">Текущая роль</span>
+              </header>
+              <p class="job-summary" data-i18n="experience.job1.summary">
+                Поисковая система по слабоструктурированным данным: 10+ микросервисов, сотни миллионов записей и до 1200 RPS.
+              </p>
+              <ul class="job-bullets">
+                <li data-i18n="experience.job1.b1">Прошёл путь от Senior Java Developer до Tech Lead: 3 года отвечаю за архитектуру и техническое качество системы.</li>
+                <li data-i18n="experience.job1.b2">Спроектировал и разработал ядро поисковой платформы и ключевые микросервисы: 10+ сервисов, сотни миллионов записей, до 1200 RPS.</li>
+                <li data-i18n="experience.job1.b3">Провёл миграции Java 11 → 17/21 и Spring Boot 2 → 3.</li>
+                <li data-i18n="experience.job1.b4">Перевёл часть синхронных HTTP-REST взаимодействий на Kafka, внедрил Redis-кэш.</li>
+                <li data-i18n="experience.job1.b5">Провёл серию масштабных рефакторингов: снизил задержки и поднял RPS поиска.</li>
+                <li data-i18n="experience.job1.ai">Внедряю AI-assisted development в команде: code review, генерация тестов, документация и разбор инцидентов.</li>
+                <li data-i18n="experience.job1.b6">Отвечал за найм: собеседования и решения по кандидатам. Команда — 7 человек: 3 разработчика, 2 тестировщика, 2 аналитика.</li>
+                <li data-i18n="experience.job1.b7">Обеспечивал поддержку системы в проде, включая последнюю линию эскалации.</li>
+              </ul>
+              <ul class="tag-list" aria-label="Технологии" data-i18n-aria-label="experience.stackAria">
+                <li class="tag">Java 17/21</li>
+                <li class="tag">Spring Boot</li>
+                <li class="tag">Spring Batch</li>
+                <li class="tag">PostgreSQL</li>
+                <li class="tag">Kafka</li>
+                <li class="tag">Redis</li>
+                <li class="tag">Kubernetes</li>
+                <li class="tag">Jenkins</li>
+                <li class="tag">Grafana</li>
+                <li class="tag">Prometheus</li>
+                <li class="tag" data-i18n="skills.tag.privateCloud">Private Cloud</li>
+              </ul>
+            </article>
+          </li>
+
+          <li class="timeline-item reveal">
+            <p class="timeline-period mono">2018 — 2020</p>
+            <article class="job-card">
+              <header class="job-header">
+                <div>
+                  <h3 data-i18n="experience.job2.role">Senior Java Developer</h3>
+                  <p class="job-company">
+                    <span data-i18n="experience.job2.company">Emergn</span>
+                    <span class="separator" aria-hidden="true">·</span>
+                    <span data-i18n="experience.job2.domain">Международный консалтинг · Страхование</span>
+                  </p>
+                </div>
+              </header>
+              <p class="job-summary" data-i18n="experience.job2.summary">
+                Два продукта: health-приложение с AI-ассистентом для сотрудников и платформа расчёта страховок для ассоциаций малого бизнеса США.
+              </p>
+              <ul class="job-bullets">
+                <li data-i18n="experience.job2.b1">Обеспечил backend-часть успешного релиза приложения в Google Play и App Store.</li>
+                <li data-i18n="experience.job2.b2">Интегрировал Buoy Health (AI-ассистент по симптомам), Google Maps и Google Search.</li>
+                <li data-i18n="experience.job2.b3">Реализовал native-функции Android: push-уведомления, биометрию, календарь, офлайн-режим и сторонние SDK.</li>
+                <li data-i18n="experience.job2.b4">Разрабатывал backend котировщика страховок для ассоциаций малого бизнеса США на Spring / Spring Boot и Oracle DB.</li>
+                <li data-i18n="experience.job2.b5">Переработал генерацию отчётов и устранял дефекты в расчётной логике.</li>
+                <li data-i18n="experience.job2.b6">Работал в командах 12 и 7 человек.</li>
+              </ul>
+              <ul class="tag-list" aria-label="Технологии" data-i18n-aria-label="experience.stackAria">
+                <li class="tag">Java 8/11</li>
+                <li class="tag">Spring Boot</li>
+                <li class="tag">Oracle DB</li>
+                <li class="tag">MongoDB</li>
+                <li class="tag">Azure</li>
+                <li class="tag">Android SDK</li>
+                <li class="tag">Angular</li>
+                <li class="tag">Bitbucket</li>
+              </ul>
+            </article>
+          </li>
+
+          <li class="timeline-item reveal">
+            <p class="timeline-period mono">2017 — 2018</p>
+            <article class="job-card">
+              <header class="job-header">
+                <div>
+                  <h3 data-i18n="experience.job3.role">Senior Java Developer</h3>
+                  <p class="job-company">
+                    <span data-i18n="experience.job3.company">Luxoft</span>
+                    <span class="separator" aria-hidden="true">·</span>
+                    <span data-i18n="experience.job3.domain">Ритейл · WMS</span>
+                  </p>
+                </div>
+              </header>
+              <p class="job-summary" data-i18n="experience.job3.summary">
+                Доработка WMS-системы для крупного российского ритейлера: backend, интеграция с SAP ERP и поддержка продакшена.
+              </p>
+              <ul class="job-bullets">
+                <li data-i18n="experience.job3.b1">Разрабатывал backend WMS-системы для крупного российского ритейлера.</li>
+                <li data-i18n="experience.job3.b2">Участвовал в интеграции WMS с SAP ERP.</li>
+                <li data-i18n="experience.job3.b3">Отвечал за стабильность системы: оперативно диагностировал и устранял инциденты и дефекты в проде.</li>
+                <li data-i18n="experience.job3.b4">Работал с Oracle DB и JavaFX-фронтендом.</li>
+              </ul>
+              <ul class="tag-list" aria-label="Технологии" data-i18n-aria-label="experience.stackAria">
+                <li class="tag">Java 8</li>
+                <li class="tag">Spring</li>
+                <li class="tag">JavaFX</li>
+                <li class="tag">Oracle DB</li>
+                <li class="tag">SAP ERP</li>
+                <li class="tag">REST/SOAP</li>
+                <li class="tag">Jenkins</li>
+              </ul>
+            </article>
+          </li>
+        </ol>
+        <p class="timeline-note reveal">
+          <span class="mono">2014 — 2017</span>
+          <span data-i18n="experience.early">ранний опыт</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="section skills" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-num" aria-hidden="true">03</span><span data-i18n="skills.eyebrow">Навыки</span></p>
+          <h2 id="skills-title" data-i18n="skills.title">Технологический стек</h2>
+          <p class="section-lead" data-i18n="skills.lead">Инструменты выбираю под задачу, а не по привычке. Ниже — то, что регулярно использую в проде.</p>
+        </header>
+
+        <div class="skill-groups" data-stagger>
+          <div class="skill-group reveal">
+            <h3 class="skill-group-title"><span class="marker" aria-hidden="true"></span><span data-i18n="skills.cat.languages">Языки и фреймворки</span></h3>
+            <ul class="tag-list">
+              <li class="tag">Java 11/17/21</li>
+              <li class="tag">SQL</li>
+              <li class="tag">Bash</li>
+              <li class="tag">Spring Boot 3</li>
+              <li class="tag">Spring Cloud</li>
+              <li class="tag">Spring Batch</li>
+              <li class="tag">Spring Security</li>
+              <li class="tag">Hibernate / JPA</li>
+              <li class="tag">JUnit 5</li>
+              <li class="tag">Mockito</li>
+              <li class="tag">Testcontainers</li>
+            </ul>
+          </div>
+
+          <div class="skill-group reveal">
+            <h3 class="skill-group-title"><span class="marker" aria-hidden="true"></span><span data-i18n="skills.cat.ai">AI и LLM</span></h3>
+            <ul class="tag-list">
+              <li class="tag" data-i18n="skills.tag.llm">LLM-интеграции</li>
+              <li class="tag" data-i18n="skills.tag.aiAssisted">AI-assisted development</li>
+              <li class="tag" data-i18n="skills.tag.prompt">Prompt engineering</li>
+              <li class="tag" data-i18n="skills.tag.aiReview">AI code review</li>
+              <li class="tag" data-i18n="skills.tag.testGen">Генерация тестов</li>
+              <li class="tag" data-i18n="skills.tag.aiGuardrails">Evaluation и guardrails</li>
+            </ul>
+          </div>
+
+          <div class="skill-group reveal">
+            <h3 class="skill-group-title"><span class="marker" aria-hidden="true"></span><span data-i18n="skills.cat.infra">Инфраструктура и облака</span></h3>
+            <ul class="tag-list">
+              <li class="tag">Docker</li>
+              <li class="tag">Kubernetes</li>
+              <li class="tag">Helm</li>
+              <li class="tag">Argo CD</li>
+              <li class="tag">Terraform</li>
+              <li class="tag">Yandex Cloud</li>
+              <li class="tag">Azure</li>
+              <li class="tag">AWS</li>
+              <li class="tag">Jenkins</li>
+              <li class="tag">GitHub Actions</li>
+              <li class="tag">GitLab CI</li>
+            </ul>
+          </div>
+
+          <div class="skill-group reveal">
+            <h3 class="skill-group-title"><span class="marker" aria-hidden="true"></span><span data-i18n="skills.cat.data">Данные и стриминг</span></h3>
+            <ul class="tag-list">
+              <li class="tag">PostgreSQL</li>
+              <li class="tag">Oracle DB</li>
+              <li class="tag">MongoDB</li>
+              <li class="tag">Redis</li>
+              <li class="tag">Kafka</li>
+              <li class="tag">Schema Registry</li>
+            </ul>
+          </div>
+
+          <div class="skill-group reveal">
+            <h3 class="skill-group-title"><span class="marker" aria-hidden="true"></span><span data-i18n="skills.cat.practices">Практики</span></h3>
+            <ul class="tag-list">
+              <li class="tag">DDD</li>
+              <li class="tag" data-i18n="skills.tag.microservices">Микросервисы</li>
+              <li class="tag" data-i18n="skills.tag.eventDriven">Event-driven</li>
+              <li class="tag" data-i18n="skills.tag.cqrs">CQRS</li>
+              <li class="tag" data-i18n="skills.tag.highLoad">High-load</li>
+              <li class="tag" data-i18n="skills.tag.observability">Наблюдаемость</li>
+              <li class="tag" data-i18n="skills.tag.performance">Performance tuning</li>
+              <li class="tag" data-i18n="skills.tag.contractTesting">Контрактное тестирование</li>
+              <li class="tag" data-i18n="skills.tag.codeReview">Культура code review</li>
+            </ul>
+          </div>
+
+          <div class="skill-group reveal">
+            <h3 class="skill-group-title"><span class="marker" aria-hidden="true"></span><span data-i18n="skills.cat.leadership">Лидерство</span></h3>
+            <ul class="tag-list">
+              <li class="tag" data-i18n="skills.tag.architecture">Архитектура</li>
+              <li class="tag" data-i18n="skills.tag.hiring">Найм и интервью</li>
+              <li class="tag" data-i18n="skills.tag.mentoring">Менторинг</li>
+              <li class="tag" data-i18n="skills.tag.roadmaps">Роадмапы</li>
+              <li class="tag" data-i18n="skills.tag.incidents">Инциденты в проде</li>
+              <li class="tag" data-i18n="skills.tag.stakeholders">Коммуникация со стейкхолдерами</li>
+              <li class="tag" data-i18n="skills.tag.crossTeam">Кросс-командная работа</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Пять закрашенных делений = Expert, четыре = Advanced, три = Intermediate. -->
+        <div class="matrix reveal">
+          <div class="matrix-head">
+            <h3 data-i18n="skills.matrixTitle">Уровень владения</h3>
+            <p data-i18n="skills.matrixLead">Оценка по реальной работе в проде, а не по списку пройденных курсов.</p>
+          </div>
+
+          <div class="matrix-columns">
+            <ul class="matrix-list">
+              <li class="matrix-row">
+                <span class="matrix-name">Java</span>
+                <span class="meter" aria-hidden="true"><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span></span>
+                <span class="matrix-level" data-i18n="skills.level.expert">Эксперт</span>
+              </li>
+              <li class="matrix-row">
+                <span class="matrix-name">Spring Boot</span>
+                <span class="meter" aria-hidden="true"><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span></span>
+                <span class="matrix-level" data-i18n="skills.level.expert">Эксперт</span>
+              </li>
+              <li class="matrix-row">
+                <span class="matrix-name">Kubernetes</span>
+                <span class="meter" aria-hidden="true"><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span></span></span>
+                <span class="matrix-level" data-i18n="skills.level.advanced">Продвинутый</span>
+              </li>
+              <li class="matrix-row">
+                <span class="matrix-name">Kafka</span>
+                <span class="meter" aria-hidden="true"><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span></span></span>
+                <span class="matrix-level" data-i18n="skills.level.advanced">Продвинутый</span>
+              </li>
+              <li class="matrix-row">
+                <span class="matrix-name">High-load</span>
+                <span class="meter" aria-hidden="true"><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span></span></span>
+                <span class="matrix-level" data-i18n="skills.level.advanced">Продвинутый</span>
+              </li>
+            </ul>
+
+            <ul class="matrix-list">
+              <li class="matrix-row">
+                <span class="matrix-name">PostgreSQL</span>
+                <span class="meter" aria-hidden="true"><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span></span></span>
+                <span class="matrix-level" data-i18n="skills.level.advanced">Продвинутый</span>
+              </li>
+              <li class="matrix-row">
+                <span class="matrix-name" data-i18n="skills.name.ddd">DDD и архитектура</span>
+                <span class="meter" aria-hidden="true"><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span></span>
+                <span class="matrix-level" data-i18n="skills.level.expert">Эксперт</span>
+              </li>
+              <li class="matrix-row">
+                <span class="matrix-name">Yandex Cloud</span>
+                <span class="meter" aria-hidden="true"><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span></span></span>
+                <span class="matrix-level" data-i18n="skills.level.advanced">Продвинутый</span>
+              </li>
+              <li class="matrix-row">
+                <span class="matrix-name" data-i18n="skills.name.observability">Наблюдаемость</span>
+                <span class="meter" aria-hidden="true"><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span></span></span>
+                <span class="matrix-level" data-i18n="skills.level.advanced">Продвинутый</span>
+              </li>
+              <li class="matrix-row">
+                <span class="matrix-name" data-i18n="skills.name.ai">AI и LLM</span>
+                <span class="meter" aria-hidden="true"><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span></span></span>
+                <span class="matrix-level" data-i18n="skills.level.advanced">Продвинутый</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section projects" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-num" aria-hidden="true">04</span><span data-i18n="projects.eyebrow">Проекты</span></p>
+          <h2 id="projects-title" data-i18n="projects.title">Кейсы с измеримым результатом</h2>
+          <p class="section-lead" data-i18n="projects.lead">Три истории о том, как техническое решение превращается в бизнес-метрику.</p>
+        </header>
+
+        <div class="projects-grid" data-stagger>
+          <article class="project-card project-card--featured reveal">
+            <div class="project-main">
+              <p class="project-kicker"><span class="mono">01</span><span data-i18n="projects.p1.tag">Банк · Поиск · High-load</span></p>
+              <h3 data-i18n="projects.p1.title">Поисковая платформа для банка из топ-3</h3>
+              <p class="project-summary" data-i18n="projects.p1.summary">
+                Микросервисный ландшафт для сбора, подготовки и поиска по слабоструктурированным данным: 10+ сервисов и сотни миллионов записей.
+              </p>
+              <p class="project-metric">
+                <span class="project-metric-value">1200</span>
+                <span class="project-metric-label" data-i18n="projects.p1.metric">RPS поиска</span>
+              </p>
+            </div>
+            <div class="project-side">
+            <details class="case-details" open>
+              <summary>
+                <span data-i18n="projects.expand">Контекст · задача · решение</span>
+                <svg class="icon case-chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+              </summary>
+              <dl class="case-flow">
+                <div class="case-step">
+                  <dt data-i18n="projects.context">Контекст</dt>
+                  <dd data-i18n="projects.p1.context">Крупный банк из топ-3, задачи взаимодействия с регуляторами. Слабоструктурированные данные, растущие объёмы и высокие требования к скорости поиска.</dd>
+                </div>
+                <div class="case-step">
+                  <dt data-i18n="projects.task">Задача</dt>
+                  <dd data-i18n="projects.p1.task">Построить поисковую платформу, которая выдерживает сотни миллионов записей и высокую нагрузку, но остаётся удобной для развития.</dd>
+                </div>
+                <div class="case-step">
+                  <dt data-i18n="projects.solution">Решение</dt>
+                  <dd data-i18n="projects.p1.solution">Спроектировал ядро и ключевые микросервисы; перевёл часть HTTP-REST интеграций на Kafka, внедрил Redis-кэш, провёл миграции Java 11 → 17/21 и Spring Boot 2 → 3, серию рефакторингов под latency и RPS.</dd>
+                </div>
+                <div class="case-step case-step--result">
+                  <dt data-i18n="projects.outcome">Результат</dt>
+                  <dd data-i18n="projects.p1.result">10+ микросервисов в проде, поиск до 1200 RPS, ниже задержки. Система стабильно работает под нагрузкой.</dd>
+                </div>
+              </dl>
+            </details>
+              <ul class="tag-list project-stack" aria-label="Стек проекта" data-i18n-aria-label="projects.stackAria">
+                <li class="tag">Java 17/21</li>
+                <li class="tag">Spring Boot</li>
+                <li class="tag">Spring Batch</li>
+                <li class="tag">PostgreSQL</li>
+                <li class="tag">Kafka</li>
+                <li class="tag">Redis</li>
+                <li class="tag">Kubernetes</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <p class="project-kicker"><span class="mono">02</span><span data-i18n="projects.p2.tag">Страхование · AI · Mobile</span></p>
+            <h3 data-i18n="projects.p2.title">Health-приложение с AI-ассистентом</h3>
+            <p class="project-summary" data-i18n="projects.p2.summary">
+              Мобильное приложение с льготами, health-сервисами и AI-ассистентом Buoy Health — от backend до native-функций Android.
+            </p>
+            <p class="project-metric">
+              <span class="project-metric-value">2</span>
+              <span class="project-metric-label" data-i18n="projects.p2.metric">стора: Google Play + App Store</span>
+            </p>
+            <details class="case-details">
+              <summary>
+                <span data-i18n="projects.expand">Контекст · задача · решение</span>
+                <svg class="icon case-chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+              </summary>
+              <dl class="case-flow">
+                <div class="case-step">
+                  <dt data-i18n="projects.context">Контекст</dt>
+                  <dd data-i18n="projects.p2.context">Международный консалтинг в страховании. Приложению для сотрудников нужен был выход в Google Play и App Store и новые health-сценарии.</dd>
+                </div>
+                <div class="case-step">
+                  <dt data-i18n="projects.task">Задача</dt>
+                  <dd data-i18n="projects.p2.task">Развить приложение из витрины льгот в полноценный health-хаб и обеспечить успешный релиз.</dd>
+                </div>
+                <div class="case-step">
+                  <dt data-i18n="projects.solution">Решение</dt>
+                  <dd data-i18n="projects.p2.solution">Разрабатывал backend на Java 8/11 и Spring Boot, интегрировал AI-ассистента Buoy Health, Google Maps и Google Search, реализовал native-функции Android: push, биометрию, календарь, офлайн-режим и сторонние SDK.</dd>
+                </div>
+                <div class="case-step case-step--result">
+                  <dt data-i18n="projects.outcome">Результат</dt>
+                  <dd data-i18n="projects.p2.result">Успешный запуск в Google Play и App Store; приложение стало единой точкой доступа к льготам и health-сервисам, включая AI-ассистента.</dd>
+                </div>
+              </dl>
+            </details>
+            <ul class="tag-list project-stack" aria-label="Стек проекта" data-i18n-aria-label="projects.stackAria">
+              <li class="tag">Java 8/11</li>
+              <li class="tag">Spring Boot</li>
+              <li class="tag">Oracle DB</li>
+              <li class="tag">MongoDB</li>
+              <li class="tag">Azure</li>
+              <li class="tag">Android SDK</li>
+            </ul>
+          </article>
+
+          <article class="project-card reveal">
+            <p class="project-kicker"><span class="mono">03</span><span data-i18n="projects.p3.tag">Страхование · США</span></p>
+            <h3 data-i18n="projects.p3.title">Платформа расчёта страховок для ассоциаций</h3>
+            <p class="project-summary" data-i18n="projects.p3.summary">
+              Котировщик медицинского страхования для ассоциаций малого бизнеса США: backend, расчётная логика и отчётность.
+            </p>
+            <p class="project-metric">
+              <span class="project-metric-value">7</span>
+              <span class="project-metric-label" data-i18n="projects.p3.metric">человек в команде</span>
+            </p>
+            <details class="case-details">
+              <summary>
+                <span data-i18n="projects.expand">Контекст · задача · решение</span>
+                <svg class="icon case-chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+              </summary>
+              <dl class="case-flow">
+                <div class="case-step">
+                  <dt data-i18n="projects.context">Контекст</dt>
+                  <dd data-i18n="projects.p3.context">Малому бизнесу в США сложно получить медицинское страхование по адекватной цене — компании объединяются в ассоциации.</dd>
+                </div>
+                <div class="case-step">
+                  <dt data-i18n="projects.task">Задача</dt>
+                  <dd data-i18n="projects.p3.task">Разработать платформу, которая рассчитывает оптимальные условия страхования для ассоциаций.</dd>
+                </div>
+                <div class="case-step">
+                  <dt data-i18n="projects.solution">Решение</dt>
+                  <dd data-i18n="projects.p3.solution">Разрабатывал backend на Spring / Spring Boot, работал с Oracle DB, переработал генерацию отчётов и устранял дефекты в расчётной логике; фронтенд — Angular.</dd>
+                </div>
+                <div class="case-step case-step--result">
+                  <dt data-i18n="projects.outcome">Результат</dt>
+                  <dd data-i18n="projects.p3.result">Платформа рассчитывает страховые предложения для ассоциаций; отчёты формируются быстрее, расчётная логика стабильнее.</dd>
+                </div>
+              </dl>
+            </details>
+            <ul class="tag-list project-stack" aria-label="Стек проекта" data-i18n-aria-label="projects.stackAria">
+              <li class="tag">Java 8/11</li>
+              <li class="tag">Spring</li>
+              <li class="tag">Spring Boot</li>
+              <li class="tag">Oracle DB</li>
+              <li class="tag">Angular</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section education" id="education" aria-labelledby="education-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-num" aria-hidden="true">05</span><span data-i18n="education.eyebrow">Образование</span></p>
+          <h2 id="education-title" data-i18n="education.title">Образование</h2>
+        </header>
+
+        <div class="education-grid" data-stagger>
+          <article class="education-card reveal">
+            <div class="education-card-head">
+              <span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-graduation"></use></svg></span>
+              <h3 data-i18n="education.secondDegreeTitle">Второе высшее</h3>
+            </div>
+            <p class="education-year mono">2017</p>
+            <h4 data-i18n="education.university1">ННГУ им. Н. И. Лобачевского</h4>
+            <p data-i18n="education.major1">Высшая математика и кибернетика</p>
+          </article>
+
+          <article class="education-card reveal">
+            <div class="education-card-head">
+              <span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-graduation"></use></svg></span>
+              <h3 data-i18n="education.firstDegreeTitle">Первое высшее</h3>
+            </div>
+            <p class="education-year mono">2015</p>
+            <h4 data-i18n="education.university2">РАНХиГС при Президенте Российской Федерации</h4>
+            <p data-i18n="education.major2">Государственное и муниципальное управление</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div class="contact-copy">
+            <p class="eyebrow eyebrow--inverse"><span class="eyebrow-num" aria-hidden="true">06</span><span data-i18n="contact.eyebrow">Контакты</span></p>
+            <h2 id="contact-title" data-i18n="contact.title">Обсудим роль, команду или проект?</h2>
+            <p data-i18n="contact.text">Открыт к позициям Java Tech Lead и Senior Backend. 12+ лет в backend, финтех и страхование; AI-инструменты в инженерной практике. Быстро погружаюсь в контекст, говорю на языке бизнеса и отвечаю за результат.</p>
+            <p class="availability-badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span data-i18n="contact.status">Открыт к предложениям · Java Tech Lead / Senior Backend</span>
+            </p>
+          </div>
+
+          <div class="contact-actions">
+            <a class="contact-mail" href="mailto:gunyashov44@gmail.com">
+              <span class="contact-icon" aria-hidden="true"><svg class="icon"><use href="#i-mail"></use></svg></span>
+              <span class="contact-mail-text">
+                <span class="contact-label" data-i18n="contact.emailLabel">Email</span>
+                <span class="contact-value">gunyashov44@gmail.com</span>
+              </span>
+              <svg class="icon contact-arrow" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+            </a>
+
+            <div class="contact-links">
+              <a class="contact-link" href="https://www.linkedin.com/in/sergey-gunyashov-94a18418b" target="_blank" rel="noopener noreferrer">
+                <span class="contact-icon" aria-hidden="true"><svg class="icon"><use href="#i-linkedin"></use></svg></span>
+                <span class="contact-link-copy">
+                  <span class="contact-label" data-i18n="contact.linkedinLabel">LinkedIn</span>
+                  <span class="contact-handle">/in/sergey-gunyashov-94a18418b</span>
+                </span>
+                <svg class="icon contact-arrow" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+                <span class="sr-only" data-i18n="common.newTab">Откроется в новой вкладке</span>
+              </a>
+
+              <a class="contact-link" href="https://github.com/barhan44" target="_blank" rel="noopener noreferrer">
+                <span class="contact-icon" aria-hidden="true"><svg class="icon"><use href="#i-github"></use></svg></span>
+                <span class="contact-link-copy">
+                  <span class="contact-label" data-i18n="contact.githubLabel">GitHub</span>
+                  <span class="contact-handle">barhan44</span>
+                </span>
+                <svg class="icon contact-arrow" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+                <span class="sr-only" data-i18n="common.newTab">Откроется в новой вкладке</span>
+              </a>
+            </div>
+
+            <div class="contact-utility">
+              <button class="copy-btn" type="button" data-copy-email="gunyashov44@gmail.com">
+                <svg class="icon copy-icon" aria-hidden="true"><use href="#i-copy"></use></svg>
+                <svg class="icon check-icon" aria-hidden="true"><use href="#i-check"></use></svg>
+                <span data-i18n="contact.copy">Скопировать email</span>
+              </button>
+              <p class="contact-response">
+                <svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>
+                <span data-i18n="contact.response">Обычно отвечаю в течение 1–2 рабочих дней.</span>
+              </p>
+            </div>
+            <p class="sr-only" id="copy-status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-brand" href="#home">
+        <span class="brand-mark" aria-hidden="true">SG</span>
+        <span>Sergey Gunyashov</span>
+      </a>
+      <p class="footer-meta">© <span id="current-year">2026</span> Sergey Gunyashov</p>
+      <div class="footer-end">
+        <p class="footer-made">
+          <span data-i18n="footer.made">Сделано с</span>
+          <svg class="icon heart-icon" aria-hidden="true"><use href="#i-heart"></use></svg>
+        </p>
+        <a class="footer-top" href="#home">
+          <span data-i18n="footer.top">Наверх</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <p class="sr-only" id="theme-status" aria-live="polite"></p>
+
+  <script src="i18n.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

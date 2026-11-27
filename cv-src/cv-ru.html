@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Сергей Гуняшов — Java Tech Lead / Senior Java Developer</title>
+<style>
+  @font-face { font-family: Inter; font-style: normal; font-weight: 400 700; src: url("../assets/fonts/inter-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: Inter; font-style: normal; font-weight: 400 700; src: url("../assets/fonts/inter-cyrillic.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+  @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 500; src: url("../assets/fonts/jetbrains-mono-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 500; src: url("../assets/fonts/jetbrains-mono-cyrillic.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  @page { size: A4; margin: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    width: 210mm;
+    background: #fff;
+    color: #172033;
+    font-family: Inter, sans-serif;
+    font-size: 9.4pt;
+    line-height: 1.42;
+  }
+  .page { padding: 13mm 16mm 14mm; }
+  .topbar { height: 4px; background: linear-gradient(90deg, #2563eb, #60a5fa); border-radius: 2px; margin-bottom: 11mm; }
+  .header { display: flex; justify-content: space-between; gap: 14mm; align-items: flex-start; }
+  h1 { font-size: 27pt; line-height: 1; letter-spacing: -.045em; font-weight: 700; }
+  .role { margin-top: 3mm; color: #2563eb; font-family: "JetBrains Mono", monospace; font-size: 9pt; letter-spacing: .08em; text-transform: uppercase; }
+  .contacts { text-align: right; color: #5b6779; font-size: 8.6pt; line-height: 1.7; white-space: nowrap; }
+  .contacts a { color: #2563eb; text-decoration: none; }
+  .section { margin-top: 7.5mm; }
+  .section-title {
+    display: flex; align-items: center; gap: 3mm;
+    color: #2563eb; font-family: "JetBrains Mono", monospace;
+    font-size: 8pt; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+    padding-bottom: 1.6mm; border-bottom: 1px solid #dbe3ef;
+  }
+  .section-title::before { content: ""; width: 2.6mm; height: 2.6mm; border-radius: 50%; background: #2563eb; }
+  .profile { margin-top: 3.2mm; color: #334155; font-size: 9.8pt; line-height: 1.55; max-width: 170mm; }
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm; margin-top: 4mm; }
+  .metric { padding: 3mm 3.5mm; background: #f3f7fe; border-left: 2px solid #2563eb; border-radius: 0 2mm 2mm 0; }
+  .metric b { display: block; color: #1d4ed8; font-family: "JetBrains Mono", monospace; font-size: 15pt; font-weight: 600; letter-spacing: -.05em; line-height: 1; }
+  .metric span { display: block; margin-top: 1.2mm; color: #64748b; font-size: 7.8pt; line-height: 1.3; }
+  .job { margin-top: 4.2mm; break-inside: avoid; }
+  .job:first-of-type { margin-top: 3.6mm; }
+  .job-head { display: flex; justify-content: space-between; gap: 8mm; align-items: baseline; }
+  .job-role { font-size: 11pt; font-weight: 650; letter-spacing: -.015em; }
+  .job-period { color: #2563eb; font-family: "JetBrains Mono", monospace; font-size: 8.2pt; white-space: nowrap; }
+  .job-company { color: #475569; font-size: 8.7pt; margin-top: .6mm; }
+  .job-summary { margin-top: 1.6mm; color: #334155; font-size: 9.2pt; }
+  ul { margin: 1.6mm 0 0 4.2mm; }
+  li { margin-top: 1mm; color: #334155; font-size: 9pt; line-height: 1.42; }
+  li::marker { color: #2563eb; }
+  .stack { margin-top: 1.8mm; color: #64748b; font-family: "JetBrains Mono", monospace; font-size: 7.5pt; line-height: 1.5; }
+  .stack b { color: #2563eb; font-weight: 600; }
+  .early-note { margin-top: 2.6mm; color: #64748b; font-family: "JetBrains Mono", monospace; font-size: 7.5pt; letter-spacing: .02em; }
+  .projects { display: grid; gap: 2.4mm; margin-top: 3mm; }
+  .project { display: grid; grid-template-columns: 58mm 1fr; gap: 4mm; padding-bottom: 2.4mm; border-bottom: 1px solid #e8eef7; }
+  .project:last-child { border-bottom: 0; padding-bottom: 0; }
+  .project-name { font-weight: 650; font-size: 9.2pt; }
+  .project-name span { display: block; margin-top: .6mm; color: #2563eb; font-family: "JetBrains Mono", monospace; font-size: 7.4pt; }
+  .project p { color: #475569; font-size: 8.9pt; }
+  .skills { display: grid; gap: 1.8mm; margin-top: 3mm; }
+  .skill-row { display: grid; grid-template-columns: 34mm 1fr; gap: 4mm; }
+  .skill-row dt { color: #64748b; font-family: "JetBrains Mono", monospace; font-size: 7.5pt; text-transform: uppercase; letter-spacing: .06em; }
+  .skill-row dd { color: #334155; font-size: 8.8pt; }
+  .education { display: grid; gap: 2.2mm; margin-top: 3mm; }
+  .edu { display: grid; grid-template-columns: 1fr auto; gap: 4mm; align-items: baseline; }
+  .edu-name { font-weight: 600; font-size: 9.4pt; }
+  .edu-major { color: #475569; font-size: 8.8pt; margin-top: .4mm; }
+  .footer { margin-top: 8mm; padding-top: 3mm; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; color: #94a3b8; font-family: "JetBrains Mono", monospace; font-size: 7.2pt; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar"></div>
+
+  <header class="header">
+    <div>
+      <h1>Сергей Гуняшов</h1>
+      <p class="role">Java Tech Lead / Senior Java Developer</p>
+    </div>
+    <div class="contacts">
+      Москва, Россия · Remote / Hybrid<br>
+      <a href="mailto:gunyashov44@gmail.com">gunyashov44@gmail.com</a><br>
+      <a href="https://www.linkedin.com/in/sergey-gunyashov-94a18418b">linkedin.com/in/sergey-gunyashov-94a18418b</a><br>
+      <a href="https://github.com/barhan44">github.com/barhan44</a>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-title">Профиль</div>
+    <p class="profile">Java Tech Lead с 12+ годами опыта в backend: банки, страхование, высоконагруженный поиск. Отвечаю за архитектуру, надёжность, производительность и рост команды — от ядра платформы до релизов в проде. Использую AI-инструменты для code review, тестов, документации и разбора инцидентов.</p>
+    <div class="metrics">
+      <div class="metric"><b>12+</b><span>лет в backend</span></div>
+      <div class="metric"><b>10+</b><span>микросервисов в проде</span></div>
+      <div class="metric"><b>1200</b><span>RPS поиска</span></div>
+      <div class="metric"><b>100M+</b><span>записей в поиске</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">Опыт</div>
+
+    <article class="job">
+      <div class="job-head"><span class="job-role">Java Tech Lead</span><span class="job-period">2020 — наст. время</span></div>
+      <p class="job-company">Neoflex · крупный банк из топ-3 · взаимодействие с регуляторами</p>
+      <p class="job-summary">Поисковая система по слабоструктурированным данным: 10+ микросервисов, сотни миллионов записей и до 1200 RPS.</p>
+      <ul>
+        <li>Прошёл путь от Senior Java Developer до Tech Lead: 3 года отвечаю за архитектуру и техническое качество.</li>
+        <li>Спроектировал и разработал ядро поисковой платформы и ключевые микросервисы: 10+ сервисов, сотни миллионов записей, до 1200 RPS.</li>
+        <li>Провёл миграции Java 11 → 17/21 и Spring Boot 2 → 3.</li>
+        <li>Перевёл часть синхронных HTTP-REST взаимодействий на Kafka, внедрил Redis-кэш.</li>
+        <li>Провёл серию масштабных рефакторингов: снизил задержки и поднял RPS поиска.</li>
+        <li>Внедряю AI-assisted development в команде: code review, генерация тестов, документация и разбор инцидентов.</li>
+        <li>Отвечал за найм: собеседования и решения по кандидатам. Команда — 7 человек: 3 разработчика, 2 тестировщика, 2 аналитика.</li>
+        <li>Обеспечивал поддержку системы в проде, включая последнюю линию эскалации.</li>
+      </ul>
+      <p class="stack"><b>Стек:</b> Java 17/21 · Spring Boot · Spring Batch · PostgreSQL · Kafka · Redis · Kubernetes · Jenkins · Grafana · Prometheus · частное облако</p>
+    </article>
+
+    <article class="job">
+      <div class="job-head"><span class="job-role">Senior Java Developer</span><span class="job-period">2018 — 2020</span></div>
+      <p class="job-company">Emergn · международный консалтинг · страхование</p>
+      <p class="job-summary">Два продукта: health-приложение с AI-ассистентом для сотрудников и платформа расчёта страховок для ассоциаций малого бизнеса США.</p>
+      <ul>
+        <li>Обеспечил backend-часть успешного релиза приложения в Google Play и App Store.</li>
+        <li>Интегрировал Buoy Health (AI-ассистент по симптомам), Google Maps и Google Search.</li>
+        <li>Реализовал native-функции Android: push-уведомления, биометрию, календарь, офлайн-режим и сторонние SDK.</li>
+        <li>Разрабатывал backend котировщика страховок для ассоциаций малого бизнеса США на Spring / Spring Boot и Oracle DB.</li>
+        <li>Переработал генерацию отчётов и устранял дефекты в расчётной логике.</li>
+        <li>Работал в командах 12 и 7 человек.</li>
+      </ul>
+      <p class="stack"><b>Стек:</b> Java 8/11 · Spring Boot · Oracle DB · MongoDB · Azure · Android SDK · Angular · Bitbucket</p>
+    </article>
+
+    <article class="job">
+      <div class="job-head"><span class="job-role">Senior Java Developer</span><span class="job-period">2017 — 2018</span></div>
+      <p class="job-company">Luxoft · ритейл · WMS</p>
+      <p class="job-summary">Доработка WMS-системы для крупного российского ритейлера: backend, интеграция с SAP ERP и поддержка продакшена.</p>
+      <ul>
+        <li>Разрабатывал backend WMS-системы для крупного российского ритейлера.</li>
+        <li>Участвовал в интеграции WMS с SAP ERP.</li>
+        <li>Отвечал за стабильность системы: оперативно диагностировал и устранял инциденты и дефекты в проде.</li>
+        <li>Работал с Oracle DB и JavaFX-фронтендом.</li>
+      </ul>
+      <p class="stack"><b>Стек:</b> Java 8 · Spring · JavaFX · Oracle DB · SAP ERP · REST/SOAP · Jenkins</p>
+    </article>
+
+    <p class="early-note">2014 — 2017: ранний опыт (детали по запросу)</p>
+  </section>
+
+  <section class="section">
+    <div class="section-title">Избранные проекты</div>
+    <div class="projects">
+      <div class="project"><div class="project-name">Поисковая платформа для банка из топ-3<span>High-load · Поиск</span></div><p>Микросервисный ландшафт для сбора, подготовки и поиска по слабоструктурированным данным: 10+ сервисов, сотни миллионов записей, до 1200 RPS.</p></div>
+      <div class="project"><div class="project-name">Health-приложение с AI-ассистентом<span>Страхование · AI · Mobile</span></div><p>Мобильное приложение с льготами, health-сервисами и AI-ассистентом Buoy Health; backend и native-функции Android; запуск в Google Play и App Store.</p></div>
+      <div class="project"><div class="project-name">Платформа расчёта страховок для ассоциаций<span>Страхование · США</span></div><p>Медицинское страхование для ассоциаций малого бизнеса США: backend, расчётная логика и отчётность на Spring / Spring Boot, Oracle DB и Angular.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">Навыки</div>
+    <dl class="skills">
+      <div class="skill-row"><dt>Языки и фреймворки</dt><dd>Java 11/17/21 · SQL · Bash · Spring Boot 3 · Spring Cloud · Spring Batch · Spring Security · Hibernate / JPA · JUnit 5 · Mockito · Testcontainers</dd></div>
+      <div class="skill-row"><dt>AI и LLM</dt><dd>LLM-интеграции · AI-assisted development · prompt engineering · AI code review · генерация тестов · evaluation и guardrails</dd></div>
+      <div class="skill-row"><dt>Инфраструктура</dt><dd>Docker · Kubernetes · Helm · Argo CD · Terraform · Yandex Cloud · Azure · AWS · Jenkins · GitHub Actions · GitLab CI</dd></div>
+      <div class="skill-row"><dt>Данные</dt><dd>PostgreSQL · Oracle DB · MongoDB · Redis · Kafka · Schema Registry</dd></div>
+      <div class="skill-row"><dt>Практики</dt><dd>DDD · микросервисы · event-driven · CQRS · high-load · наблюдаемость · performance tuning · контрактное тестирование · code review</dd></div>
+      <div class="skill-row"><dt>Лидерство</dt><dd>архитектура · найм и интервью · менторинг · роадмапы · инциденты в проде · коммуникация со стейкхолдерами · кросс-командная работа</dd></div>
+    </dl>
+  </section>
+
+  <section class="section">
+    <div class="section-title">Образование</div>
+    <div class="education">
+      <div class="edu"><div><div class="edu-name">ННГУ им. Н. И. Лобачевского</div><div class="edu-major">Высшая математика и кибернетика · 2017 · второе высшее, профильное для IT</div></div></div>
+      <div class="edu"><div><div class="edu-name">РАНХиГС при Президенте Российской Федерации</div><div class="edu-major">Государственное и муниципальное управление · 2015 · первое высшее</div></div></div>
+    </div>
+  </section>
+
+  <footer class="footer"><span>Сергей Гуняшов · Java Tech Lead</span><span>barhan44.github.io</span></footer>
+</div>
+</body>
+</html>
